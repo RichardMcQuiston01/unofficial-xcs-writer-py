@@ -1,0 +1,75 @@
+[build-system]
+requires = ["hatchling>=1.24"]
+build-backend = "hatchling.build"
+
+[project]
+name = "unofficial-xcs-writer"
+version = "0.1.0"
+description = "Read, write, build, and apply variable substitution to xTool Creative Space .xcs and .xs files, with real glyph outline extraction for text"
+readme = "README.md"
+license = "Apache-2.0"
+license-files = ["LICENSE", "third_party/arimo/LICENSE"]
+authors = [{ name = "Richard McQuiston" }]
+requires-python = ">=3.11"
+dependencies = ["fonttools>=4.40"]
+keywords = ["xtool", "xcs", "xs", "laser", "template", "variable-substitution"]
+classifiers = [
+    "Development Status :: 4 - Beta",
+    "Intended Audience :: Developers",
+    "Operating System :: OS Independent",
+    "Programming Language :: Python :: 3",
+    "Programming Language :: Python :: 3 :: Only",
+    "Programming Language :: Python :: 3.11",
+    "Programming Language :: Python :: 3.12",
+    "Programming Language :: Python :: 3.13",
+    "Topic :: Multimedia :: Graphics",
+    "Typing :: Typed",
+]
+
+[project.optional-dependencies]
+woff2 = ["brotli>=1.0"]
+dev = ["pytest>=8", "ruff>=0.6", "mypy>=1.10"]
+
+[project.urls]
+Homepage = "https://github.com/RichardMcQuiston01/unofficial-xcs-writer-py#readme"
+Issues = "https://github.com/RichardMcQuiston01/unofficial-xcs-writer-py/issues"
+Funding = "https://ko-fi.com/P1V529Z7ZP"
+"JavaScript version" = "https://www.npmjs.com/package/@richardmcquiston01/unofficial-xcs-writer"
+
+[tool.hatch.build.targets.wheel]
+packages = ["src/unofficial_xcs_writer"]
+
+[tool.hatch.build.targets.sdist]
+include = [
+    "src",
+    "tests",
+    "third_party",
+    "API.md",
+    "CHANGELOG.md",
+    "README.md",
+    "donate.svg",
+]
+
+[tool.pytest.ini_options]
+testpaths = ["tests"]
+addopts = "-q"
+
+[tool.ruff]
+line-length = 100
+target-version = "py311"
+src = ["src", "tests"]
+
+[tool.ruff.format]
+exclude = ["*.md"]
+
+[tool.ruff.lint]
+select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.mypy]
+python_version = "3.11"
+strict = true
+files = ["src"]
+
+[[tool.mypy.overrides]]
+module = ["fontTools.*"]
+ignore_missing_imports = true
