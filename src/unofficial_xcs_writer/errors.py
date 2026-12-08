@@ -17,3 +17,7 @@ class XcsFontError(XcsError, ValueError):
 
 class XcsBuildError(XcsError, ValueError):
     """A project could not be built from the given data."""
+
+
+class XcsVariableError(XcsError, ValueError):
+    """xTool Studio variables or data rows are invalid or unsupported."""

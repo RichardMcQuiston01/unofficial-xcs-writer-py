@@ -8,9 +8,12 @@ plus the top-level fields xTool Studio expects. Save it as `.xcs` with
 from __future__ import annotations
 
 import time
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 from typing import Self
 
 from ._jsutil import encode_json, generate_uuid, to_json
+from .errors import XcsVariableError
 from .machines import XTOOL_MACHINES, MachineProfile
 from .types import (
     Align,
@@ -25,8 +28,12 @@ from .types import (
     Processing,
     TextDisplayObject,
     XCSFile,
+    XsCanvasVariables,
     XsProcessingBinding,
+    XsVariableDefinition,
+    XsVariableRow,
 )
+from .variables import to_variable_row
 from .xs import build_xs_archive
 
 DEFAULT_LAYER_COLOR = "#00befe"
@@ -54,8 +61,24 @@ def _stroke(visible: bool) -> FillStroke:
     }
 
 
+DisplayDict = TextDisplayObject | PathDisplayObject | BitmapDisplayObject
+
+
+@dataclass(slots=True)
+class _CanvasState:
+    """One canvas being built, with everything `add_*` calls collect on it."""
+
+    canvas: Canvas
+    variables: XsCanvasVariables
+    displays: list[DisplayDict] = field(default_factory=list)
+    layers: dict[str, Layer] = field(default_factory=dict)
+
+
 class XCSGenerator:
     """Builds a new xTool project with chainable `add_*` methods.
+
+    The project starts with one canvas. `add_canvas()` starts another;
+    every later `add_*` call targets the newest canvas.
 
     Args:
         device_id: The target machine. Pass a `XTOOL_MACHINES` key such
@@ -86,15 +109,59 @@ class XCSGenerator:
         self.canvas_width: float = canvas_width or 400
         self.canvas_height: float = canvas_height or 400
 
-        self._canvas_id = generate_uuid()
-        self._canvas = self._create_canvas()
-        self._displays: list[TextDisplayObject | PathDisplayObject | BitmapDisplayObject] = []
-        self._layers: dict[str, Layer] = {}
-        # Keyed by the JSON of (processing_type, values), so displays with
-        # identical settings share one profile.
+        self._canvases: list[_CanvasState] = []
+        # Keyed by the JSON of (canvas_id, processing_type, values), so a
+        # canvas's displays with identical settings share one binding.
         self._processing_bindings: dict[str, XsProcessingBinding] = {}
+        self.add_canvas()
 
+    @property
+    def _current(self) -> _CanvasState:
+        """The canvas `add_*` calls target: the last one added."""
+        return self._canvases[-1]
+
+    def add_canvas(self, title: str | None = None) -> Self:
+        """Starts a new canvas; every following `add_*` call targets it.
+
+        The generator starts with one canvas, so call this only for the
+        second canvas onwards. Each canvas gets the default cyan layer.
+        `title` defaults to `"{panel}<n>"`, which xTool Studio shows as
+        "Canvas <n>". The first canvas stays the project's active one.
+        """
+        canvas_id = generate_uuid()
+        canvas_title = title if title is not None else f"{{panel}}{len(self._canvases) + 1}"
+        self._canvases.append(
+            _CanvasState(
+                canvas=self._create_canvas(canvas_id, canvas_title),
+                variables=XsCanvasVariables(canvas_id=canvas_id, variables=[], rows=[]),
+            )
+        )
         self.add_layer(DEFAULT_LAYER_COLOR, "{Cyan}", 1)
+        return self
+
+    def add_variable_row(self, values: Mapping[str, str], repeat: int = 1) -> Self:
+        """Adds a data row for the current canvas's xTool Studio variables.
+
+        `values` maps a variable name (see `add_text`'s `variable`) to
+        this row's text; `repeat` is how many copies to make. A variable
+        left out gets its display's own text. With no rows added, one
+        row of each display's own text is written. Only `.xs` output
+        uses this.
+
+        Raises:
+            XcsVariableError: A name is not a variable on the current
+                canvas, or `repeat` is not a positive integer.
+        """
+        known = {variable.name for variable in self._current.variables.variables}
+        for name in values:
+            if name not in known:
+                raise XcsVariableError(
+                    f'Cannot add variable row: "{name}" is not a variable on the current '
+                    "canvas. Add the text with a `variable` argument first."
+                )
+        row = to_variable_row(XsVariableRow(dict(values), repeat))
+        self._current.variables.rows.append(row)
+        return self
 
     @staticmethod
     def _resolve_machine(device_id: str | MachineProfile | None) -> MachineProfile | None:
@@ -118,6 +185,7 @@ class XCSGenerator:
         angle: float | None = None,
         layout: GlyphTextLayout | None = None,
         processing: Processing | None = None,
+        variable: str | None = None,
     ) -> Self:
         """Adds a TEXT display.
 
@@ -131,7 +199,22 @@ class XCSGenerator:
                 convert from mm.
             letter_spacing: In points, like `font_size`.
             processing: Laser settings, used only by `.xs` output.
+            variable: Makes this text an xTool Studio variable with this
+                name, filled by xTool Studio from each data row (see
+                `add_variable_row`). Names are unique per canvas. Only
+                `.xs` output uses this.
+
+        Raises:
+            XcsVariableError: `variable` is empty or already used on this canvas.
         """
+        variables = self._current.variables.variables
+        if variable is not None:
+            if variable == "":
+                raise XcsVariableError("Variable name must not be empty.")
+            if any(existing.name == variable for existing in variables):
+                raise XcsVariableError(
+                    f'Variable "{variable}" already exists on the current canvas.'
+                )
         font_size = font_size or 72
         layer_color = layer_color or DEFAULT_LAYER_COLOR
         font_data = layout.font_data if layout else self._create_simple_font_data(text)
@@ -157,7 +240,7 @@ class XCSGenerator:
             "offsetY": anchor_y if layout else anchor_y + height,
             "lockRatio": True,
             "isClosePath": True,
-            "zOrder": len(self._displays) + 1,
+            "zOrder": len(self._current.displays) + 1,
             "groupTag": generate_uuid(),
             "layerTag": layer_color,
             "layerColor": layer_color,
@@ -202,8 +285,10 @@ class XCSGenerator:
             "charJSONs": layout.char_jsons if layout else [],
             "fillRule": "nonzero",
         }
-        self._displays.append(display)
+        self._current.displays.append(display)
         self._register_processing(display["id"], processing)
+        if variable is not None:
+            variables.append(XsVariableDefinition(name=variable, display_id=display["id"]))
         return self
 
     def add_path(
@@ -238,7 +323,7 @@ class XCSGenerator:
             "offsetY": y,
             "lockRatio": True,
             "isClosePath": True,
-            "zOrder": len(self._displays),
+            "zOrder": len(self._current.displays),
             "groupTag": generate_uuid(),
             "layerTag": layer_color,
             "layerColor": layer_color,
@@ -265,7 +350,7 @@ class XCSGenerator:
             "graphicY": y,
             "isCompoundPath": False,
         }
-        self._displays.append(display)
+        self._current.displays.append(display)
         self._register_processing(display["id"], processing)
         return self
 
@@ -306,7 +391,7 @@ class XCSGenerator:
             "offsetY": y,
             "lockRatio": True,
             "isClosePath": False,
-            "zOrder": len(self._displays),
+            "zOrder": len(self._current.displays),
             "groupTag": generate_uuid(),
             "layerTag": layer_color,
             "layerColor": layer_color,
@@ -346,23 +431,24 @@ class XCSGenerator:
             "isGray": False,
             "opacity": 1,
         }
-        self._displays.append(display)
+        self._current.displays.append(display)
         self._register_processing(display["id"], processing)
         return self
 
     def add_layer(self, color: str, name: str, order: int) -> Self:
-        """Adds (or replaces) the layer for `color`, e.g. `"#ff0000"`."""
-        self._layers[color] = {"name": name, "order": order, "visible": True}
+        """Adds (or replaces) the current canvas's layer for `color`, e.g. `"#ff0000"`."""
+        self._current.layers[color] = {"name": name, "order": order, "visible": True}
         return self
 
     def generate(self) -> XCSFile:
         """Returns the complete project as a JSON-ready dict."""
-        self._canvas["displays"] = list(self._displays)
-        self._canvas["layerData"] = dict(self._layers)
+        for state in self._canvases:
+            state.canvas["displays"] = list(state.displays)
+            state.canvas["layerData"] = dict(state.layers)
         now = int(time.time() * 1000)
         return {
-            "canvasId": self._canvas_id,
-            "canvas": [self._canvas],
+            "canvasId": self._canvases[0].canvas["id"],
+            "canvas": [state.canvas for state in self._canvases],
             "extId": self.device_id,
             "extName": self.ext_name,
             "device": {
@@ -394,15 +480,22 @@ class XCSGenerator:
         return encode_json(self.generate())
 
     def to_xs_bytes(self) -> bytes:
-        """The project as a `.xs` (v2 workspace) ZIP archive, with processing profiles."""
+        """The project as a `.xs` (v2 workspace) ZIP archive.
+
+        Includes processing profiles and xTool Studio variables.
+        """
         return build_xs_archive(
-            self.generate(), list(self._processing_bindings.values()), self.device_code
+            self.generate(),
+            list(self._processing_bindings.values()),
+            self.device_code,
+            [state.variables for state in self._canvases],
         )
 
     def _register_processing(self, display_id: str, processing: Processing | None) -> None:
         if processing is None:
             return
-        key = to_json([processing.processing_type, dict(processing.values)])
+        canvas_id = self._current.canvas["id"]
+        key = to_json([canvas_id, processing.processing_type, dict(processing.values)])
         existing = self._processing_bindings.get(key)
         if existing:
             existing.display_ids.append(display_id)
@@ -411,12 +504,14 @@ class XCSGenerator:
             processing_type=processing.processing_type,
             values=processing.values,
             display_ids=[display_id],
+            canvas_id=canvas_id,
         )
 
-    def _create_canvas(self) -> Canvas:
+    @staticmethod
+    def _create_canvas(canvas_id: str, title: str) -> Canvas:
         return {
-            "id": self._canvas_id,
-            "title": "{panel}1",
+            "id": canvas_id,
+            "title": title,
             "layerData": {},
             "groupData": {},
             "displays": [],
