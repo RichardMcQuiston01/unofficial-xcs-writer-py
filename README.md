@@ -13,7 +13,7 @@
 
 ## Overview
 
-This is a Python library for xTool project files. It reads, builds, and fills in templates for `.xcs` and `.xs` files. It is a port of the npm package [`@richardmcquiston01/unofficial-xcs-writer`](https://www.npmjs.com/package/@richardmcquiston01/unofficial-xcs-writer) (version 0.8.4), and it writes the same output.
+This is a Python library for xTool project files. It reads, builds, and fills in templates for `.xcs` and `.xs` files. It is a port of the npm package [`@richardmcquiston01/unofficial-xcs-writer`](https://www.npmjs.com/package/@richardmcquiston01/unofficial-xcs-writer) (version 0.9.0), and it writes the same output.
 
 An `.xcs` file is plain JSON. An `.xs` file is a ZIP archive of JSON files. xTool Studio 1.7 and newer saves `.xs` by default. It can still open `.xcs` files but can no longer save them.
 
@@ -24,6 +24,8 @@ An `.xcs` file is plain JSON. An `.xs` file is a ZIP archive of JSON files. xToo
 - Find `{{token}}` placeholders in text objects.
 - Fill in the placeholders with your own values. The library draws new glyph outlines for the changed text.
 - Build a project from scratch. You can add straight, multi-line, or curved text, paths, and images.
+- Build projects with more than one canvas.
+- Read, create, and fill xTool Studio's own variables (Variable Design) in `.xs` files.
 - Save the project as `.xcs` or `.xs`.
 - Pick a target machine from a list of 13 xTool devices.
 - Set power and speed for each object in `.xs` output.
@@ -136,6 +138,26 @@ data = (
 Path("hello.xs").write_bytes(data)
 ```
 
+A project can have more than one canvas, and `.xs` text can be an xTool Studio variable with its own data rows:
+
+```python
+data = (
+    create_xcs("P2S")
+    .add_text(
+        "Millers", 10, 10,
+        variable="Last Name",
+        layout=layout_glyph_text(font, "Millers", 8, 10, 10),
+    )
+    .add_variable_row({"Last Name": "McQuiston"})
+    .add_variable_row({"Last Name": "Smith"}, repeat=2)
+    .add_canvas()
+    .add_path("M0 0L10 0L10 10L0 10Z", 0, 0, 10, 10)
+    .to_xs_bytes()
+)
+```
+
+To fill the variables of a file made in xTool Studio, use `set_xs_variable_rows(data, rows)`. xTool Studio lays out each row's text itself, so curved text stays curved.
+
 Keep these points in mind:
 
 - Text needs a glyph `layout`. Without one, xTool Studio shows placeholder blocks instead of real letters.
@@ -165,6 +187,7 @@ You can also pass a `MachineProfile` or a plain device id string. A plain string
 - Curved text built from scratch has not been checked against real xTool Studio output.
 - Multi-line curved text is not supported.
 - `.xcs` output has no processing-profile support.
+- xTool Studio variables are `.xs` only, text only, and based on a single sample file.
 
 [Back to Top](#table-of-contents)
 

@@ -2,7 +2,7 @@
 
 [Back to README](./README.md)
 
-| [Templates (`.xcs`)](#templates-xcs) | [Templates (`.xs`)](#templates-xs) | [Variables](#variables) | [Fonts and glyphs](#fonts-and-glyphs) | [Text layout](#text-layout) | [Building](#building) | [Machines](#machines) | [Errors](#errors) | [Naming compared to npm](#naming-compared-to-npm) |
+| [Templates (`.xcs`)](#templates-xcs) | [Templates (`.xs`)](#templates-xs) | [Variables](#variables) | [xTool Studio variables](#xtool-studio-variables) | [Fonts and glyphs](#fonts-and-glyphs) | [Text layout](#text-layout) | [Building](#building) | [Machines](#machines) | [Errors](#errors) | [Naming compared to npm](#naming-compared-to-npm) |
 
 Every function takes file contents as `bytes` (or `bytearray`/`memoryview`) and returns `bytes`.
 
@@ -38,7 +38,7 @@ Only straight layout is reproduced for existing displays. Substituted text on a 
 | `assert_xs_format(data)` | Nothing. Raises `XcsFormatError` when the file is not valid. |
 | `extract_xs_tokens(data)` | Like `extract_xcs_tokens`, across every `canvases/<id>/displays-<n>.json` chunk. |
 | `render_xs_file(data, variables, values, fonts=None)` | Like `render_xcs_file`. Returns a new archive; entries other than the displays chunks keep their exact content. |
-| `build_xs_archive(file, processing_bindings=None, device_code=None)` | A `.xs` archive from `XCSGenerator.generate()` output. You normally call `XCSGenerator.to_xs_bytes()` instead. |
+| `build_xs_archive(file, processing_bindings=None, device_code=None, variables=None)` | A `.xs` archive from `XCSGenerator.generate()` output. You normally call `XCSGenerator.to_xs_bytes()` instead. |
 
 [Back to Top](#api-reference)
 
@@ -54,6 +54,21 @@ class XcsVariable:
 Plain dicts also work: `{"token": "LastName", "default_value": "Smith"}`. The npm spelling `defaultValue` is accepted too.
 
 `replace_tokens(text, variables, values)` runs the same substitution on a single string.
+
+[Back to Top](#api-reference)
+
+## xTool Studio variables
+
+These are xTool Studio's own variables ("Variable Design"), stored in `.xs` files. They are separate from `{{token}}` placeholders: the file stores a named variable bound to a text object plus data rows, and xTool Studio fills in the text itself at batch time.
+
+| Function | Returns |
+|----------|---------|
+| `extract_xs_variables(data)` | One `XsCanvasVariableData(canvas_id, variables, rows)` per canvas that has variables, or `[]`. Each variable is an `XsVariableInfo(id, name, type, display_ids)`; each row is an `XsVariableRow(values, repeat)`, with `values` keyed by variable name. |
+| `set_xs_variable_rows(data, rows)` | The file with its data rows replaced. |
+
+`set_xs_variable_rows` takes `XsVariableRow` objects or dicts like `{"values": {"Name": "Ann"}, "repeat": 2}`. `repeat` (default 1) is the number of copies. A variable a row leaves out gets its text object's current text. The design itself is not touched, so no glyphs are rebuilt and curved text keeps its curve. Every entry other than the changed `canvases/<id>.json` files keeps its exact content.
+
+It raises `XcsVariableError` when the file has no variables, a row names a variable the file doesn't define, a repeat count is not a positive integer, or a canvas has a non-text variable. The format comes from a single xTool Studio v1.11.9 export, so check the result in xTool Studio.
 
 [Back to Top](#api-reference)
 
@@ -95,10 +110,14 @@ Helpers:
 
 | Method | Adds |
 |--------|------|
-| `.add_text(text, x, y, *, font_size, font_family, align, letter_spacing, layer_color, fill_color, line_color, angle, layout, processing)` | A `TEXT` display. Pass `layout` for real glyph outlines. |
+| `.add_text(text, x, y, *, font_size, font_family, align, letter_spacing, layer_color, fill_color, line_color, angle, layout, processing, variable)` | A `TEXT` display. Pass `layout` for real glyph outlines. |
 | `.add_path(path_data, x, y, width, height, *, layer_color, fill_color, line_color, is_fill, angle, processing)` | A `PATH` display from SVG path data. |
 | `.add_bitmap(png_base64, x, y, width_mm, height_mm, origin_width_px, origin_height_px, *, layer_color, angle, processing)` | An embedded PNG, sized in mm. |
-| `.add_layer(color, name, order)` | A named, colored layer. |
+| `.add_layer(color, name, order)` | A named, colored layer on the current canvas. |
+| `.add_canvas(title=None)` | Another canvas. Every later `add_*` call targets it; the first canvas stays the active one. `title` defaults to `"{panel}<n>"`, which xTool Studio shows as "Canvas n". |
+| `.add_variable_row(values, repeat=1)` | A data row for the current canvas's xTool Studio variables. `.xs` only. |
+
+`add_text(..., variable="Name")` makes that text an xTool Studio variable. Add rows with `.add_variable_row({"Name": "value"}, repeat)`; with no rows, one row holding the text's own value is written. Names are unique per canvas. This only affects `.to_xs_bytes()` output.
 
 `processing` is a `Processing(processing_type, values)`, for example `Processing("VECTOR_CUTTING", {"power": 80, "speed": 10})`. It only affects `.to_xs_bytes()` output.
 
@@ -120,7 +139,8 @@ All errors derive from `XcsError`.
 |-------|-------------|
 | `XcsFormatError` | Input is not a valid `.xcs` or `.xs` file, or a displays chunk is not valid JSON. Also a `ValueError`. |
 | `XcsFontError` | A font file cannot be read. Also a `ValueError`. |
-| `XcsBuildError` | `build_xs_archive` gets a project with no canvas. Also a `ValueError`. |
+| `XcsBuildError` | `build_xs_archive` gets a project with no canvas, or a processing binding for a canvas that isn't in it. Also a `ValueError`. |
+| `XcsVariableError` | xTool Studio variables or data rows are invalid or unsupported. Also a `ValueError`. |
 
 [Back to Top](#api-reference)
 
@@ -134,6 +154,9 @@ Names follow Python style. Function and method names use `snake_case` (`renderXc
 | `layout.charJSONs`, `layout.fontData` | `layout.char_jsons`, `layout.font_data` |
 | `{ processingType, values }` | `Processing(processing_type, values)` |
 | `toXsBytes()` | `to_xs_bytes()` |
+| `addCanvas()`, `addVariableRow()` | `add_canvas()`, `add_variable_row()` |
+| `extractXsVariables`, `setXsVariableRows` | `extract_xs_variables`, `set_xs_variable_rows` |
+| `{ values, repeat }` rows | `XsVariableRow(values, repeat)` or the same dict |
 | (none) | `validate_xcs_format`, `validate_xs_format`, `replace_tokens` |
 
 [Back to Top](#api-reference)

@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "unofficial-xcs-writer"
-version = "0.1.0"
+version = "0.2.0"
 description = "Read, write, build, and apply variable substitution to xTool Creative Space .xcs and .xs files, with real glyph outline extraction for text"
 readme = "README.md"
 license = "Apache-2.0"

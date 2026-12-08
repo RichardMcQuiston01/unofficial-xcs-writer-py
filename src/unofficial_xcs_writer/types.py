@@ -130,11 +130,73 @@ class Processing:
 
 @dataclass(slots=True)
 class XsProcessingBinding:
-    """A processing profile shared by one or more displays."""
+    """A processing profile shared by one or more displays.
+
+    `canvas_id` is the canvas those displays are on. `None` means the
+    project's first canvas.
+    """
 
     processing_type: str
     values: Mapping[str, Any]
     display_ids: list[str]
+    canvas_id: str | None = None
+
+
+# ---------------------------------------------------------------------------
+# xTool Studio native variables ("Variable Design", see variables.py)
+# ---------------------------------------------------------------------------
+
+
+@dataclass(slots=True)
+class XsVariableRow:
+    """One data row: a value per variable name, and how many copies to make."""
+
+    values: dict[str, str]
+    repeat: int = 1
+
+
+XsVariableRowLike = XsVariableRow | Mapping[str, Any]
+"""An `XsVariableRow`, or a dict like `{"values": {...}, "repeat": 2}`."""
+
+
+@dataclass(frozen=True, slots=True)
+class XsVariableDefinition:
+    """A variable to create on a generated canvas, bound to one TEXT display."""
+
+    name: str
+    display_id: str
+
+
+@dataclass(slots=True)
+class XsCanvasVariables:
+    """`build_xs_archive`'s variable input for one canvas.
+
+    When `rows` is empty, one row holding each bound display's own text
+    is written.
+    """
+
+    canvas_id: str
+    variables: list[XsVariableDefinition]
+    rows: list[XsVariableRow]
+
+
+@dataclass(slots=True)
+class XsVariableInfo:
+    """A variable read back from an existing `.xs` file. Only `"TEXT"` types have been seen."""
+
+    id: str
+    name: str
+    type: str
+    display_ids: list[str]
+
+
+@dataclass(slots=True)
+class XsCanvasVariableData:
+    """`extract_xs_variables`' result for one canvas."""
+
+    canvas_id: str
+    variables: list[XsVariableInfo]
+    rows: list[XsVariableRow]
 
 
 # ---------------------------------------------------------------------------

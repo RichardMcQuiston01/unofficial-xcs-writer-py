@@ -28,15 +28,32 @@ import zipfile
 from collections.abc import Iterable, Mapping
 from typing import Any
 
-from ._jsutil import encode_json, generate_uuid
-from .errors import XcsBuildError, XcsFormatError
+from ._jsutil import encode_json, generate_uuid, to_json
+from .errors import XcsBuildError, XcsFormatError, XcsVariableError
 from .glyphs import XcsFont
 from .substitution import FontSources, collect_text_tokens, substitute_text_displays
-from .types import VariableLike, XCSFile, XsProcessingBinding
+from .types import (
+    VariableLike,
+    XcsDisplay,
+    XCSFile,
+    XsCanvasVariableData,
+    XsCanvasVariables,
+    XsProcessingBinding,
+    XsVariableRowLike,
+)
+from .variables import (
+    BatchData,
+    build_canvas_variables,
+    empty_batch_data,
+    read_batch_data,
+    replace_batch_rows,
+    to_variable_row,
+)
 
 BytesLike = bytes | bytearray | memoryview
 
 DISPLAYS_CHUNK_RE = re.compile(r"^canvases/[^/]+/displays-\d+\.json$")
+CANVAS_META_RE = re.compile(r"^canvases/([^/]+)\.json$")
 _DATA_URL_RE = re.compile(r"^data:([^;]+);base64,(.*)\Z", re.DOTALL)
 
 
@@ -49,12 +66,19 @@ def _read_entries(data: BytesLike) -> dict[str, tuple[zipfile.ZipInfo, bytes]]:
         raise XcsFormatError(f"Not a valid .xs file: {err}") from err
 
 
-def _decode_chunk(path: str, data: bytes) -> dict[str, Any]:
+def _decode_object(path: str, data: bytes) -> dict[str, Any]:
     try:
-        chunk: Any = json.loads(data.decode("utf-8"))
+        value: Any = json.loads(data.decode("utf-8"))
     except (UnicodeDecodeError, json.JSONDecodeError) as err:
         raise XcsFormatError(f"Not a valid .xs file: {path} is not valid JSON ({err}).") from err
-    if not isinstance(chunk, dict) or not isinstance(chunk.get("displays"), list):
+    if not isinstance(value, dict):
+        raise XcsFormatError(f"Not a valid .xs file: {path} is not a JSON object.")
+    return value
+
+
+def _decode_chunk(path: str, data: bytes) -> dict[str, Any]:
+    chunk = _decode_object(path, data)
+    if not isinstance(chunk.get("displays"), list):
         raise XcsFormatError(f"Not a valid .xs file: {path} has no displays array.")
     return chunk
 
@@ -150,25 +174,132 @@ def render_xs_file(
     return _write_archive(output)
 
 
+def _variable_canvases(
+    entries: Mapping[str, tuple[zipfile.ZipInfo, bytes]],
+) -> list[tuple[str, dict[str, Any], BatchData]]:
+    """Every canvas metadata entry that defines at least one native variable."""
+    found: list[tuple[str, dict[str, Any], BatchData]] = []
+    for path, (_, content) in entries.items():
+        if not CANVAS_META_RE.match(path):
+            continue
+        meta = _decode_object(path, content)
+        batch_data = meta.get("batchData")
+        if isinstance(batch_data, dict) and batch_data.get("varList"):
+            found.append((path, meta, batch_data))
+    return found
+
+
+def extract_xs_variables(data: BytesLike) -> list[XsCanvasVariableData]:
+    """Returns xTool Studio's native "Variable Design" variables and rows.
+
+    One entry per canvas that defines any (see variables.py for the
+    format). These are unrelated to `{{token}}` placeholders. Files with
+    no native variables, including everything saved before the feature
+    existed, return `[]`.
+
+    Raises:
+        XcsFormatError: The data is not a valid archive or canvas metadata is not valid JSON.
+    """
+    results: list[XsCanvasVariableData] = []
+    for path, meta, batch_data in _variable_canvases(_read_entries(data)):
+        canvas_id = meta.get("id")
+        if not isinstance(canvas_id, str):
+            canvas_id = path.removeprefix("canvases/").removesuffix(".json")
+        results.append(read_batch_data(canvas_id, batch_data))
+    return results
+
+
+def set_xs_variable_rows(data: BytesLike, rows: Iterable[XsVariableRowLike]) -> bytes:
+    """Replaces the data rows of a `.xs` file's native variables.
+
+    The design is left alone: xTool Studio fills in each row and lays
+    out the text itself at batch time, so (unlike `render_xs_file`) no
+    glyphs are regenerated and curved text keeps its curve. Each row's
+    `values` is keyed by variable name; a variable a row leaves out gets
+    its display's current text. When several canvases define variables,
+    each takes the names it knows from every row. Every archive entry
+    other than the changed `canvases/<canvasId>.json` files keeps its
+    exact content.
+
+    Raises:
+        XcsFormatError: The data is not a valid archive.
+        XcsVariableError: The file has no native variables, a row names a
+            variable no canvas defines, a repeat count is not a positive
+            integer, or a canvas has a non-TEXT variable.
+    """
+    row_list = [to_variable_row(row) for row in rows]
+    entries = _read_entries(data)
+    canvases = _variable_canvases(entries)
+    if not canvases:
+        raise XcsVariableError("Cannot set variable rows: this .xs file defines no variables.")
+
+    known_names = dict.fromkeys(
+        variable.get("name") for _, _, batch_data in canvases for variable in batch_data["varList"]
+    )
+    for index, row in enumerate(row_list):
+        for name in row.values:
+            if name not in known_names:
+                known = ", ".join(f'"{known}"' for known in known_names)
+                raise XcsVariableError(
+                    f'Variable row {index} sets "{name}", which is not a variable in this file '
+                    f"(known: {known})."
+                )
+
+    display_texts: dict[str, str] = {}
+    for path, (_, content) in entries.items():
+        if DISPLAYS_CHUNK_RE.match(path):
+            for display in _chunk_displays(_decode_chunk(path, content)):
+                if isinstance(display.get("id"), str) and isinstance(display.get("text"), str):
+                    display_texts[display["id"]] = display["text"]
+
+    replaced = {
+        path: encode_json(
+            {**meta, "batchData": replace_batch_rows(batch_data, row_list, display_texts)}
+        )
+        for path, meta, batch_data in canvases
+    }
+    return _write_archive(
+        (info, replaced.get(path, content)) for path, (info, content) in entries.items()
+    )
+
+
 def _generate_xs_id(prefix: str) -> str:
     return f"{prefix}:{generate_uuid()}"
 
 
 def _build_processing(
-    canvas_id: str, bindings: Iterable[XsProcessingBinding]
-) -> tuple[dict[str, Any], list[str], list[dict[str, Any]]]:
-    """`profiles.json` contents plus the `LASER_PLANE` mode's `profileRefs` and `bindings`."""
+    canvas_ids: list[str], bindings: Iterable[XsProcessingBinding]
+) -> tuple[dict[str, Any], dict[str, tuple[list[str], list[dict[str, Any]]]]]:
+    """`profiles.json` contents plus each canvas's `LASER_PLANE` `profileRefs` and `bindings`.
+
+    Identical settings share one profile even across canvases, each
+    canvas referencing it through its own binding, as in real exports.
+    """
     profiles: dict[str, Any] = {}
-    profile_refs: list[str] = []
-    device_bindings: list[dict[str, Any]] = []
+    profile_id_by_settings: dict[str, str] = {}
+    by_canvas: dict[str, tuple[list[str], list[dict[str, Any]]]] = {
+        canvas_id: ([], []) for canvas_id in canvas_ids
+    }
     for binding in bindings:
-        profile_id = _generate_xs_id("profile")
-        profiles[profile_id] = {
-            "id": profile_id,
-            "processingType": binding.processing_type,
-            "values": dict(binding.values),
-        }
-        profile_refs.append(profile_id)
+        canvas_id = binding.canvas_id if binding.canvas_id is not None else canvas_ids[0]
+        canvas_processing = by_canvas.get(canvas_id)
+        if canvas_processing is None:
+            raise XcsBuildError(
+                f"Processing binding targets canvas {canvas_id}, which is not in the project."
+            )
+        settings_key = to_json([binding.processing_type, dict(binding.values)])
+        profile_id = profile_id_by_settings.get(settings_key)
+        if profile_id is None:
+            profile_id = _generate_xs_id("profile")
+            profile_id_by_settings[settings_key] = profile_id
+            profiles[profile_id] = {
+                "id": profile_id,
+                "processingType": binding.processing_type,
+                "values": dict(binding.values),
+            }
+        profile_refs, device_bindings = canvas_processing
+        if profile_id not in profile_refs:
+            profile_refs.append(profile_id)
         device_bindings.append(
             {
                 "bindingId": _generate_xs_id("binding"),
@@ -178,7 +309,7 @@ def _build_processing(
                 "displayIds": list(binding.display_ids),
             }
         )
-    return profiles, profile_refs, device_bindings
+    return profiles, by_canvas
 
 
 def _decode_data_url(data_url: str) -> tuple[bytes, str] | None:
@@ -212,31 +343,117 @@ def _cover_entries(cover_data_url: str) -> dict[str, bytes]:
     }
 
 
+def _laser_plane_processing(
+    canvas_id: str, profile_refs: list[str], bindings: list[dict[str, Any]]
+) -> dict[str, Any]:
+    return {
+        "id": canvas_id,
+        "activeMode": "LASER_PLANE",
+        "modes": {
+            "LASER_PLANE": {
+                "ignoredDisplayIds": [],
+                "data": {
+                    "material": 0,
+                    "thickness": None,
+                    "perimeter": None,
+                    "diameter": None,
+                    "isProcessByLayer": False,
+                    "pathPlanning": "auto",
+                    "fillPlanning": "separate",
+                    "scanDirection": "topToBottom",
+                    "enableOddEvenKerf": True,
+                    "focalLen": None,
+                    "focalLength": None,
+                },
+                "profileRefs": profile_refs,
+                "patches": {},
+                "bindings": bindings,
+            }
+        },
+    }
+
+
 def build_xs_archive(
     file: XCSFile,
     processing_bindings: Iterable[XsProcessingBinding] | None = None,
     device_code: str | None = None,
+    variables: Iterable[XsCanvasVariables] | None = None,
 ) -> bytes:
     """Packages a generated project (from `XCSGenerator.generate()`) as a `.xs` archive.
 
     You normally call `XCSGenerator.to_xs_bytes()` instead. Display
     objects carry over unchanged; the container metadata is built fresh.
+    Every canvas is written as one `displays-0.json` chunk, and
+    `file["canvasId"]` is the active canvas.
+
     `processing_bindings` become `profiles.json` entries and
     `LASER_PLANE` bindings; without them, set power and speed in xTool
     Studio. `device_code` defaults to `file["device"]["id"]`.
-
-    Only one canvas and one displays chunk are written.
+    `variables` adds xTool Studio's native "Variable Design" data (see
+    variables.py); with none, no `batchData` is written at all.
 
     Raises:
-        XcsBuildError: The project has no canvas.
+        XcsBuildError: The project has no canvas, or a processing binding
+            targets a canvas that is not in it.
+        XcsVariableError: Variables target a missing canvas, a missing or
+            non-TEXT display, or reuse a name.
     """
     if not file.get("canvas"):
         raise XcsBuildError("Cannot build a .xs archive from a project with no canvas.")
-    canvas = file["canvas"][0]
+
+    canvas_ids = [canvas["id"] for canvas in file["canvas"]]
+    active_canvas_id = file["canvasId"] if file.get("canvasId") in canvas_ids else canvas_ids[0]
     device_id = file["device"]["id"]
-    profiles, profile_refs, device_bindings = _build_processing(
-        canvas["id"], processing_bindings or []
-    )
+    profiles, by_canvas = _build_processing(canvas_ids, processing_bindings or [])
+
+    active_variables = [entry for entry in variables or [] if entry.variables]
+    for entry in active_variables:
+        if entry.canvas_id not in canvas_ids:
+            raise XcsVariableError(
+                f"Variables target canvas {entry.canvas_id}, which is not in the project."
+            )
+
+    canvas_entries: dict[str, bytes] = {}
+    device_processing: dict[str, Any] = {}
+    for canvas in file["canvas"]:
+        canvas_id = canvas["id"]
+        canvas_variables = next(
+            (entry for entry in active_variables if entry.canvas_id == canvas_id), None
+        )
+        displays: list[XcsDisplay] = list(canvas["displays"])  # type: ignore[arg-type]
+        batch_data: BatchData | None = empty_batch_data() if active_variables else None
+        if canvas_variables is not None:
+            batch_data, displays = build_canvas_variables(displays, canvas_variables)
+
+        canvas_entries[f"canvases/{canvas_id}.json"] = encode_json(
+            {
+                "id": canvas_id,
+                "title": canvas["title"],
+                "hidden": False,
+                "layerData": canvas["layerData"],
+                "groupData": canvas["groupData"],
+                **({"batchData": batch_data} if batch_data is not None else {}),
+                "extendInfo": {
+                    "version": canvas["extendInfo"]["version"],
+                    "minCanvasVersion": canvas["extendInfo"]["minCanvasVersion"],
+                    "displayProcessConfigMap": {},
+                    "rulerPluginData": {"rulerGuide": []},
+                    "type": "2d",
+                },
+                "chunkLayout": {
+                    "displayCount": len(canvas["displays"]),
+                    "chunkCount": 1,
+                    "chunkIndexes": [0],
+                },
+            }
+        )
+        canvas_entries[f"canvases/{canvas_id}/displays-0.json"] = encode_json(
+            {"canvasId": canvas_id, "chunkIndex": 0, "displays": displays}
+        )
+        profile_refs, device_bindings = by_canvas[canvas_id]
+        device_processing[canvas_id] = _laser_plane_processing(
+            canvas_id, profile_refs, device_bindings
+        )
 
     entries: dict[str, bytes] = {
         ".format": b"v2",
@@ -251,7 +468,7 @@ def build_xs_archive(
                 "projectId": file["projectTraceID"],
                 "projectTraceID": file["projectTraceID"],
                 "projectName": "Untitled",
-                "activeCanvasId": canvas["id"],
+                "activeCanvasId": active_canvas_id,
                 "activeDeviceId": device_id,
                 "versionInfo": {
                     "source": "web",
@@ -264,36 +481,13 @@ def build_xs_archive(
                 },
                 "created": file["created"],
                 "modify": file["modify"],
-                "modules": {"canvases": [canvas["id"]], "devices": [device_id]},
+                "modules": {"canvases": canvas_ids, "devices": [device_id]},
                 "cover": "resources/project-cover.png",
                 "customProjectData": {"projectTraceID": file["projectTraceID"]},
             }
         ),
         "profiles.json": encode_json({"profiles": profiles}),
-        f"canvases/{canvas['id']}.json": encode_json(
-            {
-                "id": canvas["id"],
-                "title": canvas["title"],
-                "hidden": False,
-                "layerData": canvas["layerData"],
-                "groupData": canvas["groupData"],
-                "extendInfo": {
-                    "version": canvas["extendInfo"]["version"],
-                    "minCanvasVersion": canvas["extendInfo"]["minCanvasVersion"],
-                    "displayProcessConfigMap": {},
-                    "rulerPluginData": {"rulerGuide": []},
-                    "type": "2d",
-                },
-                "chunkLayout": {
-                    "displayCount": len(canvas["displays"]),
-                    "chunkCount": 1,
-                    "chunkIndexes": [0],
-                },
-            }
-        ),
-        f"canvases/{canvas['id']}/displays-0.json": encode_json(
-            {"canvasId": canvas["id"], "chunkIndex": 0, "displays": canvas["displays"]}
-        ),
+        **canvas_entries,
         f"devices/device-{device_id}.json": encode_json(
             {
                 "id": device_id,
@@ -301,33 +495,7 @@ def build_xs_archive(
                 "extId": file["extId"],
                 "extName": file["extName"],
                 "power": [file["device"]["power"]],
-                "processing": {
-                    canvas["id"]: {
-                        "id": canvas["id"],
-                        "activeMode": "LASER_PLANE",
-                        "modes": {
-                            "LASER_PLANE": {
-                                "ignoredDisplayIds": [],
-                                "data": {
-                                    "material": 0,
-                                    "thickness": None,
-                                    "perimeter": None,
-                                    "diameter": None,
-                                    "isProcessByLayer": False,
-                                    "pathPlanning": "auto",
-                                    "fillPlanning": "separate",
-                                    "scanDirection": "topToBottom",
-                                    "enableOddEvenKerf": True,
-                                    "focalLen": None,
-                                    "focalLength": None,
-                                },
-                                "profileRefs": profile_refs,
-                                "patches": {},
-                                "bindings": device_bindings,
-                            }
-                        },
-                    }
-                },
+                "processing": device_processing,
             }
         ),
         **_cover_entries(file["cover"]),
