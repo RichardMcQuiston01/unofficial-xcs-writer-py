@@ -170,8 +170,8 @@ You can also pass a `MachineProfile` or a plain device id string. A plain string
 
 ## More Information
 
-- [API.md](./API.md) lists every function, option, and type.
-- [CHANGELOG.md](./CHANGELOG.md) lists changes for each release.
+- [API.md](https://github.com/RichardMcQuiston01/unofficial-xcs-writer-py/blob/main/API.md) lists every function, option, and type.
+- [CHANGELOG.md](https://github.com/RichardMcQuiston01/unofficial-xcs-writer-py/blob/main/CHANGELOG.md) lists changes for each release.
 
 [Back to Top](#table-of-contents)
 
@@ -187,6 +187,8 @@ ruff format .       # format
 mypy                # check types
 python -m build     # build the sdist and wheel
 ```
+
+To release, bump `version` in `pyproject.toml` and `__version__` in `src/unofficial_xcs_writer/__init__.py`, then publish a GitHub release tagged `v<version>`. The `Publish to PyPI` workflow tests, builds, and uploads it through PyPI trusted publishing.
 
 `tests/fixtures/js_reference.json` holds output from the npm package for the same inputs. The parity tests check that this library still matches it.
 
@@ -204,7 +206,7 @@ If this app, code, or repository has helped you or someone you know, please cons
 
 ## License
 
-Apache 2. See [LICENSE](./LICENSE). The bundled Arimo font also uses the Apache 2 license.
+Apache 2. See [LICENSE](https://github.com/RichardMcQuiston01/unofficial-xcs-writer-py/blob/main/LICENSE). The bundled Arimo font also uses the Apache 2 license.
 
 [Back to Top](#table-of-contents)
 
