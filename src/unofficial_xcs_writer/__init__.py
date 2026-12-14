@@ -18,6 +18,7 @@ from .layout import (
     translate_glyph_layout,
 )
 from .machines import XTOOL_MACHINES, MachineProfile
+from .materials import XTOOL_MATERIALS, MaterialProfile
 from .substitution import replace_tokens
 from .types import (
     BitmapDisplayObject,
@@ -43,6 +44,7 @@ from .types import (
     XCSFile,
     XcsProject,
     XcsVariable,
+    XsCanvasMaterial,
     XsCanvasVariableData,
     XsCanvasVariables,
     XsDisplaysChunk,
@@ -68,10 +70,11 @@ from .xs import (
     validate_xs_format,
 )
 
-__version__ = "0.2.0"
+__version__ = "0.3.0"
 
 __all__ = [
     "XTOOL_MACHINES",
+    "XTOOL_MATERIALS",
     "BitmapDisplayObject",
     "Canvas",
     "CharJson",
@@ -87,6 +90,7 @@ __all__ = [
     "GlyphTextLayout",
     "Layer",
     "MachineProfile",
+    "MaterialProfile",
     "PathDisplayObject",
     "Processing",
     "TextDisplayObject",
@@ -104,6 +108,7 @@ __all__ = [
     "XcsProject",
     "XcsVariable",
     "XcsVariableError",
+    "XsCanvasMaterial",
     "XsCanvasVariableData",
     "XsCanvasVariables",
     "XsDisplaysChunk",

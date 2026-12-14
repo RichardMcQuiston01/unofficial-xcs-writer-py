@@ -2,7 +2,7 @@
 
 [Back to README](./README.md)
 
-| [Unreleased](#unreleased) | [0.2.0 - 2026-12-08](#020---2026-12-08) | [0.1.0 - 2026-12-08](#010---2026-12-08) |
+| [Unreleased](#unreleased) | [0.3.0 - 2026-12-14](#030---2026-12-14) | [0.2.0 - 2026-12-08](#020---2026-12-08) | [0.1.0 - 2026-12-08](#010---2026-12-08) |
 
 All notable changes to this project will be documented in this file.
 
@@ -10,6 +10,35 @@ The format is based on [Keep a Changelog](https://keepachangelog.com/en/1.1.0/),
 and this project adheres to [Semantic Versioning](https://semver.org/spec/v2.0.0.html).
 
 ## [Unreleased]
+
+[Back to Top](#changelog)
+
+## [0.3.0] - 2026-12-14
+
+Brings the library in line with the npm package 0.10.0, plus the X1 support from its next
+release.
+
+### Added
+
+- **Materials** (`.xs` only): `XCSGenerator.set_material(material, thickness=None)` selects the
+  current canvas's material, from the 11 entries in `XTOOL_MATERIALS` or a `MaterialProfile`.
+  It labels the canvas; it does not apply xTool's recommended settings. Adds
+  `MaterialProfile` and `XsCanvasMaterial`.
+- **xTool X1** in `XTOOL_MACHINES` (device code `JS001`).
+- `laser_module` argument on `XCSGenerator` and `create_xcs` for modular machines
+  (`"Fiber 30W"`, `"MOPA 60W"` or `"UV 5W"` on the X1). It adds the module's `laser` value
+  (`30@red`, `60@red`, `5@uv`) to every processing profile. Unknown modules raise
+  `XcsBuildError`.
+- `MachineProfile.powers` (the full `power` array written to `.xs`) and
+  `MachineProfile.laser_modules`. Both are optional.
+- README lists every machine's device code, `extId` and default power, and the materials.
+- Parity tests against npm output for materials and the X1.
+
+### Changed
+
+- `build_xs_archive` takes optional `materials` and `device_powers` arguments, and
+  `create_xcs` takes optional keyword arguments (`device_power`, `canvas_width`,
+  `canvas_height`, `laser_module`). Existing calls behave as before.
 
 [Back to Top](#changelog)
 

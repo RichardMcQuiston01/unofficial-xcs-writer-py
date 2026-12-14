@@ -38,7 +38,7 @@ Only straight layout is reproduced for existing displays. Substituted text on a 
 | `assert_xs_format(data)` | Nothing. Raises `XcsFormatError` when the file is not valid. |
 | `extract_xs_tokens(data)` | Like `extract_xcs_tokens`, across every `canvases/<id>/displays-<n>.json` chunk. |
 | `render_xs_file(data, variables, values, fonts=None)` | Like `render_xcs_file`. Returns a new archive; entries other than the displays chunks keep their exact content. |
-| `build_xs_archive(file, processing_bindings=None, device_code=None, variables=None)` | A `.xs` archive from `XCSGenerator.generate()` output. You normally call `XCSGenerator.to_xs_bytes()` instead. |
+| `build_xs_archive(file, processing_bindings=None, device_code=None, variables=None, materials=None, device_powers=None)` | A `.xs` archive from `XCSGenerator.generate()` output. You normally call `XCSGenerator.to_xs_bytes()` instead. `materials` is a list of `XsCanvasMaterial(canvas_id, material, thickness=None)`; `device_powers` replaces the device file's `power` array. |
 
 [Back to Top](#api-reference)
 
@@ -106,7 +106,7 @@ Helpers:
 
 ## Building
 
-`create_xcs(device_id="P2S")` or `XCSGenerator(device_id=None, device_power=None, canvas_width=None, canvas_height=None)` starts a project with one canvas and a default `#00befe` "Cyan" layer. Methods chain:
+`create_xcs(device_id="P2S", *, device_power=None, canvas_width=None, canvas_height=None, laser_module=None)` or `XCSGenerator(device_id=None, device_power=None, canvas_width=None, canvas_height=None, laser_module=None)` starts a project with one canvas and a default `#00befe` "Cyan" layer. Methods chain:
 
 | Method | Adds |
 |--------|------|
@@ -116,10 +116,11 @@ Helpers:
 | `.add_layer(color, name, order)` | A named, colored layer on the current canvas. |
 | `.add_canvas(title=None)` | Another canvas. Every later `add_*` call targets it; the first canvas stays the active one. `title` defaults to `"{panel}<n>"`, which xTool Studio shows as "Canvas n". |
 | `.add_variable_row(values, repeat=1)` | A data row for the current canvas's xTool Studio variables. `.xs` only. |
+| `.set_material(material, thickness=None)` | The current canvas's material: a `XTOOL_MATERIALS` key or a `MaterialProfile`. `thickness` (mm) defaults to the material's own. Calling it again replaces it. `.xs` only. |
 
 `add_text(..., variable="Name")` makes that text an xTool Studio variable. Add rows with `.add_variable_row({"Name": "value"}, repeat)`; with no rows, one row holding the text's own value is written. Names are unique per canvas. This only affects `.to_xs_bytes()` output.
 
-`processing` is a `Processing(processing_type, values)`, for example `Processing("VECTOR_CUTTING", {"power": 80, "speed": 10})`. It only affects `.to_xs_bytes()` output.
+`processing` is a `Processing(processing_type, values)`, for example `Processing("VECTOR_CUTTING", {"power": 80, "speed": 10})`. It only affects `.to_xs_bytes()` output. With `laser_module` (modular machines such as the X1), every profile also gets that module's `laser` value unless `values` already has one.
 
 Then call `.generate()` (an `XCSFile` dict), `.to_json()` (`str`), `.to_bytes()` (`.xcs` bytes), or `.to_xs_bytes()` (`.xs` bytes).
 
@@ -127,7 +128,13 @@ Then call `.generate()` (an `XCSFile` dict), `.to_json()` (`str`), `.to_bytes()`
 
 ## Machines
 
-`XTOOL_MACHINES` maps a machine name to a `MachineProfile(name, ext_id, ext_name, default_power, device_code=None)`. See the [README](./README.md#supported-machines) for the list.
+`XTOOL_MACHINES` maps a machine name to a `MachineProfile(name, ext_id, ext_name, default_power, device_code=None, powers=None, laser_modules=None)`. `powers` is the full `power` array written to `.xs` output (unless `device_power` overrides it), and `laser_modules` maps a module name to its `laser` value. See the [README](./README.md#supported-machines) for the list.
+
+## Materials
+
+`XTOOL_MATERIALS` maps a material name to a `MaterialProfile(name, id, names, thickness, name_map_thickness=None)`. `id` is xTool's numeric material id, `names` maps a locale code to the display name, and `thickness` is the default in mm. See the [README](./README.md#supported-materials) for the list.
+
+A selected material sets the canvas's `material` and `thickness` in the device file and adds a `customProjectData.materialNameMap` entry. It does not add xTool's recommended settings.
 
 [Back to Top](#api-reference)
 
@@ -139,7 +146,7 @@ All errors derive from `XcsError`.
 |-------|-------------|
 | `XcsFormatError` | Input is not a valid `.xcs` or `.xs` file, or a displays chunk is not valid JSON. Also a `ValueError`. |
 | `XcsFontError` | A font file cannot be read. Also a `ValueError`. |
-| `XcsBuildError` | `build_xs_archive` gets a project with no canvas, or a processing binding for a canvas that isn't in it. Also a `ValueError`. |
+| `XcsBuildError` | `build_xs_archive` gets a project with no canvas, or a processing binding or material for a canvas that isn't in it. Also raised for an unknown material, a thickness that is not a positive number, or a `laser_module` the machine does not have. Also a `ValueError`. |
 | `XcsVariableError` | xTool Studio variables or data rows are invalid or unsupported. Also a `ValueError`. |
 
 [Back to Top](#api-reference)
@@ -154,7 +161,9 @@ Names follow Python style. Function and method names use `snake_case` (`renderXc
 | `layout.charJSONs`, `layout.fontData` | `layout.char_jsons`, `layout.font_data` |
 | `{ processingType, values }` | `Processing(processing_type, values)` |
 | `toXsBytes()` | `to_xs_bytes()` |
-| `addCanvas()`, `addVariableRow()` | `add_canvas()`, `add_variable_row()` |
+| `addCanvas()`, `addVariableRow()`, `setMaterial()` | `add_canvas()`, `add_variable_row()`, `set_material()` |
+| `createXCS(id, { laserModule })` | `create_xcs(id, laser_module=...)` |
+| `MaterialProfile.nameMapThickness`, `MachineProfile.laserModules` | `name_map_thickness`, `laser_modules` |
 | `extractXsVariables`, `setXsVariableRows` | `extract_xs_variables`, `set_xs_variable_rows` |
 | `{ values, repeat }` rows | `XsVariableRow(values, repeat)` or the same dict |
 | (none) | `validate_xcs_format`, `validate_xs_format`, `replace_tokens` |

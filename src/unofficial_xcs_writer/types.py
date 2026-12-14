@@ -11,6 +11,8 @@ from collections.abc import Mapping
 from dataclasses import dataclass
 from typing import Any, Literal, NotRequired, TypedDict
 
+from .materials import MaterialProfile
+
 Align = Literal["left", "center", "right"]
 
 # Loosely typed views of parsed project files. Real files carry many
@@ -140,6 +142,18 @@ class XsProcessingBinding:
     values: Mapping[str, Any]
     display_ids: list[str]
     canvas_id: str | None = None
+
+
+@dataclass(slots=True)
+class XsCanvasMaterial:
+    """The material selected on one canvas (`.xs` only, see materials.py).
+
+    `thickness` is in mm; `None` means `material.thickness`.
+    """
+
+    canvas_id: str
+    material: MaterialProfile
+    thickness: float | None = None
 
 
 # ---------------------------------------------------------------------------
