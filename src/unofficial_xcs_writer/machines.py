@@ -9,12 +9,21 @@ only used in `.xs` output.
 stored here; the generator uses `ext_id`.
 
 Some machines report more than one power value (e.g. a dual-module
-laser). `default_power` holds only the first.
+laser). `default_power` holds only the first. An entry may also carry the
+full array as `powers`, which `.xs` output then writes as is (currently
+only the X1, whose module selection depends on it).
+
+Modular machines (the X1) keep one `device_code` whatever laser module
+is fitted. The module is chosen per processing profile instead, by a
+`laser` value of the form `"<watts>@<source>"` (e.g. `"60@red"`).
+`laser_modules` maps a readable module name to that value, and
+`XCSGenerator`'s `laser_module` argument picks one.
 """
 
 from __future__ import annotations
 
-from dataclasses import dataclass
+from collections.abc import Mapping
+from dataclasses import dataclass, field
 
 
 @dataclass(frozen=True, slots=True)
@@ -28,6 +37,12 @@ class MachineProfile:
         default_power: Default `device.power`.
         device_code: `.xs` `deviceCode`, e.g. `"ZY013"` for a P2S.
             `None` when unverified.
+        powers: The full `power` array from a real `.xs` export, written
+            to `devices/device-<id>.json` unless `device_power` overrides
+            it. `[default_power]` is written when `None`.
+        laser_modules: Laser modules a modular machine can take, as
+            readable name to processing profile `laser` value (e.g.
+            `{"MOPA 60W": "60@red"}`). `None` for other machines.
     """
 
     name: str
@@ -35,6 +50,8 @@ class MachineProfile:
     ext_name: str
     default_power: float
     device_code: str | None = None
+    powers: tuple[float, ...] | None = None
+    laser_modules: Mapping[str, str] | None = field(default=None, hash=False)
 
 
 XTOOL_MACHINES: dict[str, MachineProfile] = {
@@ -55,6 +72,16 @@ XTOOL_MACHINES: dict[str, MachineProfile] = {
         MachineProfile("F1 Lite", "GS005", "F1 Lite", 10, "GS005"),
         MachineProfile("F1 Ultra", "F1Ultra", "F1 Ultra", 20, "GS002"),
         MachineProfile("MetalFab", "HJ003", "MetalFab CNC Cutter", 1200, "HJ003"),
+        # X1: three exports, one per laser module (xTool Studio 1.10.15).
+        MachineProfile(
+            "X1",
+            "X1",
+            "X1",
+            55,
+            "JS001",
+            powers=(55, 20, 30, 5, 60, 0),
+            laser_modules={"Fiber 30W": "30@red", "MOPA 60W": "60@red", "UV 5W": "5@uv"},
+        ),
     )
 }
 """Known machines, keyed by `MachineProfile.name`."""

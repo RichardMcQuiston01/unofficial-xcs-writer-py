@@ -1,0 +1,1986 @@
+{
+ "materialsCatalog": {
+  "1/8\"(3mm) Birch Plywood": {
+   "name": "1/8\"(3mm) Birch Plywood",
+   "id": 1137,
+   "names": {
+    "cs": "3mm březová překližka",
+    "de": "3mm Birken-Sperrholz",
+    "en": "1/8\"(3mm) Birch Plywood",
+    "es": "Contrachapado de abeto de 3mm",
+    "fr": "3mm Birkenspeicherbois",
+    "id": "Kayu lapis birch 1/8\" (3 mm)",
+    "it": "Plywood di betulla da 3mm",
+    "ja": "3mmバーチ合板",
+    "ko": "3mm 자작나무 합판",
+    "pl": "Sklejka brzozowa 3mm",
+    "ru": "Березовая фанера 3мм",
+    "sl": "3mm breza vezanega lesa",
+    "uk": "Березова фанера 3мм",
+    "vi": "Ván ép birch 1/8\" (3 mm)",
+    "zh": "3mm桦木胶合板",
+    "zh-hant": "3mm桦木胶合板"
+   },
+   "thickness": 3,
+   "nameMapThickness": 3
+  },
+  "1/8\"(3mm) Black Acrylic": {
+   "name": "1/8\"(3mm) Black Acrylic",
+   "id": 970,
+   "names": {
+    "cs": "Černý akryl 1/8\" (3mm)",
+    "de": "3mm schwarzes Acryl",
+    "en": "1/8\"(3mm) Black Acrylic",
+    "es": "Acrílico negro de 1/8\" (3mm)",
+    "fr": "3mm schwarzes Acrylique",
+    "id": "Akrilik Hitam 1/8\" (3 mm)",
+    "it": "Acrilico nero da 1/8\" (3mm)",
+    "ja": "1/8\" (3mm) ブラックアクリル",
+    "ko": "1/8\" (3mm) 검정 아크릴",
+    "pl": "Czarny akryl 1/8\" (3mm)",
+    "ru": "Черный акрил 1/8\" (3mm)",
+    "sl": "Črn akril 1/8\" (3mm)",
+    "uk": "Чорний акрил 1/8\" (3mm)",
+    "vi": "Acrylic đen 1/8\" (3 mm)",
+    "zh": "3mm黑色亚克力",
+    "zh-hant": "3mm黑色亞克力"
+   },
+   "thickness": 3,
+   "nameMapThickness": 3
+  },
+  "Black PU Leather": {
+   "name": "Black PU Leather",
+   "id": 1098,
+   "names": {
+    "cs": "Černá PU kůže",
+    "de": "Schwarzes PU Leder",
+    "en": "Black PU Leather",
+    "es": "Cuero PU negro",
+    "fr": "cuir PU Schwarzes",
+    "id": "Kulit PU hitam",
+    "it": "Pelle PU nera",
+    "ja": "黒のPUレザー",
+    "ko": "검정 PU 가죽",
+    "pl": "Czarna skóra PU",
+    "ru": "Черная PU кожа",
+    "sl": "Črno PU usnje",
+    "uk": "Чорна PU шкіра",
+    "vi": "Da PU màu đen",
+    "zh": "黑色PU皮革",
+    "zh-hant": "黑色PU皮革"
+   },
+   "thickness": 1
+  },
+  "Black Silicone": {
+   "name": "Black Silicone",
+   "id": 861,
+   "names": {
+    "cs": "Černý silikon",
+    "de": "schwarzes Silikon",
+    "en": "Black Silicone",
+    "es": "Silicona Negra",
+    "fr": "Silicone noir",
+    "id": "Silikon hitam",
+    "it": "Silicone Nero",
+    "ja": "黒いシリコン",
+    "ko": "검은 실리콘",
+    "pl": "Czarny silikon",
+    "ru": "Черный силикон",
+    "sl": "Črni silikon",
+    "uk": "Чорний силікон",
+    "vi": "Silicone đen",
+    "zh": "黑色硅胶",
+    "zh-hant": "黑色矽膠"
+   },
+   "thickness": 2.3
+  },
+  "Blue Denim": {
+   "name": "Blue Denim",
+   "id": 1794,
+   "names": {
+    "cs": "Modrý denim",
+    "de": "Dunkelblauer Cowboy",
+    "en": "Blue Denim",
+    "es": "Denim Azul",
+    "fr": "Cowboy Dunkelblauer",
+    "id": "Denim biru",
+    "it": "Denim Blu",
+    "ja": "青いデニム",
+    "ko": "파란 데님",
+    "pl": "Niebieski dżins",
+    "ru": "Синий деним",
+    "sl": "Modri denim",
+    "uk": "Синій денім",
+    "vi": "Denim xanh",
+    "zh": "深蓝色牛仔布",
+    "zh-hant": "深藍色牛仔布"
+   },
+   "thickness": 5
+  },
+  "Clear Soda-Lime Glass": {
+   "name": "Clear Soda-Lime Glass",
+   "id": 2514,
+   "names": {
+    "cs": "Průhledné sodno-vápenaté sklo",
+    "de": "Klares Glas",
+    "en": "Clear Soda-Lime Glass",
+    "es": "Vidrio de sodalima claro",
+    "fr": "du verre Klares",
+    "id": "Kaca bening soda-kapur",
+    "it": "Vetro sodocanico chiaro",
+    "ja": "クリアソーダライムガラス",
+    "ko": "투명 소다 석회 유리",
+    "pl": "Przezroczyste szkło sodowo-wapniowe",
+    "ru": "Прозрачное натриево-известковое стекло",
+    "sl": "Prozorno soda-lime steklo",
+    "uk": "Прозоре натрієво-вапнякове скло",
+    "vi": "Kính trong soda-vôi",
+    "zh": "透明钠钙玻璃",
+    "zh-hant": "透明鈉鈣玻璃"
+   },
+   "thickness": 4,
+   "nameMapThickness": 4
+  },
+  "1/8\"(3mm) Clear Transparent Acrylic": {
+   "name": "1/8\"(3mm) Clear Transparent Acrylic",
+   "id": 886,
+   "names": {
+    "cs": "Průhledný akryl 1/8\" (3mm)",
+    "de": "3mm Transparentes Acryl",
+    "en": "1/8\"(3mm) Clear Transparent Acrylic",
+    "es": "Acrílico transparente claro de 1/8\" (3mm)",
+    "fr": "3mm Acrylique transparent",
+    "id": "Akrilik transparan bening 1/8\" (3 mm)",
+    "it": "Acrilico trasparente chiaro da 1/8\" (3mm)",
+    "ja": "1/8\" (3mm) 透明アクリル",
+    "ko": "1/8\" (3mm) 투명 아크릴",
+    "pl": "Przezroczysty akryl 1/8\" (3mm)",
+    "ru": "Прозрачный акрил 1/8\" (3mm)",
+    "sl": "Prozoren akril 1/8\" (3mm)",
+    "uk": "Прозорий акрил 1/8\" (3mm)",
+    "vi": "Acrylic trong suốt 1/8\" (3 mm)",
+    "zh": "3mm透明亚克力",
+    "zh-hant": "3mm透明亞克力"
+   },
+   "thickness": 3,
+   "nameMapThickness": 3
+  },
+  "Grey Laser Engraving Rubber Sheet": {
+   "name": "Grey Laser Engraving Rubber Sheet",
+   "id": 2038,
+   "names": {
+    "cs": "Šedý gumový list pro laserové gravírování",
+    "de": "Graue Gummimatte",
+    "en": "Grey Laser Engraving Rubber Sheet",
+    "es": "Hoja de goma para grabado láser gris",
+    "fr": "Gravure laser grise feuille en caoutchouc",
+    "id": "Lembar karet abu-abu untuk ukiran laser",
+    "it": "Foglio di gomma per incisione laser grigio",
+    "ja": "グレーのレーザー彫刻用ゴムシート",
+    "ko": "회색 레이저 각인 고무 시트",
+    "pl": "Szara gumowa arkusz do grawerowania laserowego",
+    "ru": "Серая резиновая пластина для лазерной гравировки",
+    "sl": "Siva gumijasta plošča za lasersko graviranje",
+    "uk": "Сіра гумова пластина для лазерного гравіювання",
+    "vi": "Tấm cao su màu xám dùng cho khắc laser",
+    "zh": "灰色橡胶垫",
+    "zh-hant": "灰色橡胶垫"
+   },
+   "thickness": 2.3,
+   "nameMapThickness": 2.3
+  },
+  "Red Cardstock-9oz(300g)": {
+   "name": "Red Cardstock-9oz(300g)",
+   "id": 2060,
+   "names": {
+    "cs": "Červený karton-9oz(300g)",
+    "de": "300g dunkelrotes Kartenpapier",
+    "en": "Red Cardstock-9oz(300g)",
+    "es": "Cartulina Roja-9oz(300g)",
+    "fr": "300g Papier de carte noir",
+    "id": "Karton Merah - 9oz (300g)",
+    "it": "Cartoncino Rosso-9oz(300g)",
+    "ja": "赤いカートン-9oz(300g)",
+    "ko": "빨간 카드지-9oz(300g)",
+    "pl": "Czerwony karton-9oz(300g)",
+    "ru": "Красный картон-9oz(300g)",
+    "sl": "Rdeči karton-9oz(300g)",
+    "uk": "Червоний картон-9oz(300g)",
+    "vi": "Giấy bìa đỏ - 9oz (300g)",
+    "zh": "300g深红色卡纸",
+    "zh-hant": "300g深紅色卡紙"
+   },
+   "thickness": 1
+  },
+  "Silver Anodized Aluminum": {
+   "name": "Silver Anodized Aluminum",
+   "id": 4010,
+   "names": {
+    "cs": "Stříbrný eloxovaný hliník",
+    "de": "Silber eloxiertes Aluminium",
+    "en": "Silver Anodized Aluminum",
+    "es": "Aluminio anodizado plateado",
+    "fr": "Aluminium anodisé argenté",
+    "id": "Aluminium anodized perak",
+    "it": "Alluminio anodizzato argento",
+    "ja": "シルバーアルマイトアルミニウム",
+    "ko": "실버 아노다이징 알루미늄",
+    "nl": "Zilver geanodiseerd aluminium",
+    "pl": "Srebrne anodowane aluminium",
+    "ru": "Серебристый анодированный алюминий",
+    "sl": "Srebrni eloksirani aluminij",
+    "uk": "Сріблястий анодований алюміній",
+    "vi": "Nhôm anod màu bạc",
+    "zh": "银色阳极氧化铝",
+    "zh-hant": "銀色陽極氧化鋁"
+   },
+   "thickness": 1,
+   "nameMapThickness": 1
+  },
+  "Square Rock Coaster": {
+   "name": "Square Rock Coaster",
+   "id": 164,
+   "names": {
+    "cs": "Čtvercový kamenný podtácek",
+    "de": "Square Rock Coaster",
+    "en": "Square Rock Coaster",
+    "es": "Posavasos de roca cuadrada",
+    "fr": "Square Rock Coaster",
+    "id": "Tatakan batu persegi",
+    "it": "Sottobicchiere in pietra quadrata",
+    "ja": "四角い岩のコースター",
+    "ko": "사각형 바위 컵받침",
+    "pl": "Kwadratowy kamienny podkład",
+    "ru": "Квадратная каменная подставка",
+    "sl": "Kvadratni kamniti podstavek",
+    "uk": "Квадратна кам'яна підставка",
+    "vi": "Lót ly đá vuông",
+    "zh": "方形岩石杯垫",
+    "zh-hant": "方形岩石杯垫"
+   },
+   "thickness": 5,
+   "nameMapThickness": 5
+  }
+ },
+ "x1Machine": {
+  "name": "X1",
+  "extId": "X1",
+  "extName": "X1",
+  "deviceCode": "JS001",
+  "defaultPower": 55,
+  "powers": [
+   55,
+   20,
+   30,
+   5,
+   60,
+   0
+  ],
+  "laserModules": {
+   "Fiber 30W": "30@red",
+   "MOPA 60W": "60@red",
+   "UV 5W": "5@uv"
+  }
+ },
+ "materials": [
+  [
+   ".format",
+   {
+    "b64": "djI="
+   }
+  ],
+  [
+   "meta/persistence-meta.json",
+   {
+    "json": {
+     "schemaVersion": "2.0.0",
+     "protocol": "xcs-workspace-v2"
+    }
+   }
+  ],
+  [
+   "project.json",
+   {
+    "json": {
+     "__v2__": true,
+     "version": "2.0.0",
+     "schemaMeta": {
+      "schemaVersion": "2.1.0",
+      "format": "directory"
+     },
+     "projectId": "f0cf4b4b-d240-4063-91c0-cbca4e61d7f6",
+     "projectTraceID": "f0cf4b4b-d240-4063-91c0-cbca4e61d7f6",
+     "projectName": "Untitled",
+     "activeCanvasId": "a9132826-9fa3-4f80-b3b0-e0beba59c9d7",
+     "activeDeviceId": "P2S",
+     "versionInfo": {
+      "source": "web",
+      "appVersion": "",
+      "savedAt": 1797234350894,
+      "ua": "unofficial-xcs-writer",
+      "minRequiredVersion": "2.6.0",
+      "appMinRequiredVersion": "",
+      "webMinRequiredVersion": ""
+     },
+     "created": 1797234350894,
+     "modify": 1797234350894,
+     "modules": {
+      "canvases": [
+       "a9132826-9fa3-4f80-b3b0-e0beba59c9d7",
+       "1e294ed6-5062-4985-926c-4be27ee9ea7e",
+       "432542c5-b1e8-48c0-927f-729f6ff02555",
+       "a28f4935-c667-491e-b997-5d9bf6fca558"
+      ],
+      "devices": [
+       "P2S"
+      ]
+     },
+     "cover": "resources/project-cover.png",
+     "customProjectData": {
+      "projectTraceID": "f0cf4b4b-d240-4063-91c0-cbca4e61d7f6"
+     }
+    }
+   }
+  ],
+  [
+   "profiles.json",
+   {
+    "json": {
+     "profiles": {
+      "profile:06956af2-11d9-44be-93fb-19ec16c4bc55": {
+       "id": "profile:06956af2-11d9-44be-93fb-19ec16c4bc55",
+       "processingType": "VECTOR_CUTTING",
+       "values": {
+        "power": 80,
+        "speed": 10
+       }
+      }
+     }
+    }
+   }
+  ],
+  [
+   "canvases/a9132826-9fa3-4f80-b3b0-e0beba59c9d7.json",
+   {
+    "json": {
+     "id": "a9132826-9fa3-4f80-b3b0-e0beba59c9d7",
+     "title": "{panel}1",
+     "hidden": false,
+     "layerData": {
+      "#00befe": {
+       "name": "{Cyan}",
+       "order": 1,
+       "visible": true
+      }
+     },
+     "groupData": {},
+     "extendInfo": {
+      "version": "2.15.17",
+      "minCanvasVersion": "0.0.0",
+      "displayProcessConfigMap": {},
+      "rulerPluginData": {
+       "rulerGuide": []
+      },
+      "type": "2d"
+     },
+     "chunkLayout": {
+      "displayCount": 1,
+      "chunkCount": 1,
+      "chunkIndexes": [
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   "canvases/a9132826-9fa3-4f80-b3b0-e0beba59c9d7/displays-0.json",
+   {
+    "json": {
+     "canvasId": "a9132826-9fa3-4f80-b3b0-e0beba59c9d7",
+     "chunkIndex": 0,
+     "displays": [
+      {
+       "id": "980fedd7-4bf7-420b-a683-6d08ce5b780d",
+       "name": null,
+       "type": "PATH",
+       "x": 0,
+       "y": 0,
+       "angle": 0,
+       "scale": {
+        "x": 1,
+        "y": 1
+       },
+       "skew": {
+        "x": 0,
+        "y": 0
+       },
+       "pivot": {
+        "x": 0,
+        "y": 0
+       },
+       "localSkew": {
+        "x": 0,
+        "y": 0
+       },
+       "offsetX": 0,
+       "offsetY": 0,
+       "lockRatio": true,
+       "isClosePath": true,
+       "zOrder": 0,
+       "groupTag": "3d915a8d-942d-4563-941a-82635b664a67",
+       "layerTag": "#00befe",
+       "layerColor": "#00befe",
+       "visible": true,
+       "originColor": "#000000",
+       "enableTransform": true,
+       "visibleState": true,
+       "lockState": false,
+       "resourceOrigin": "",
+       "customData": {},
+       "rootComponentId": "",
+       "minCanvasVersion": "0.0.0",
+       "fill": {
+        "paintType": "color",
+        "visible": false,
+        "color": 0,
+        "alpha": 1
+       },
+       "stroke": {
+        "paintType": "color",
+        "visible": true,
+        "color": 0,
+        "alpha": 1,
+        "width": 1,
+        "cap": "butt",
+        "join": "miter",
+        "miterLimit": 4,
+        "alignment": 0.5
+       },
+       "width": 1,
+       "height": 1,
+       "isFill": true,
+       "lineColor": 16426268,
+       "fillColor": "#f9932b",
+       "points": [],
+       "dPath": "M0 0L1 1",
+       "fillRule": "nonzero",
+       "graphicX": 0,
+       "graphicY": 0,
+       "isCompoundPath": false
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "canvases/1e294ed6-5062-4985-926c-4be27ee9ea7e.json",
+   {
+    "json": {
+     "id": "1e294ed6-5062-4985-926c-4be27ee9ea7e",
+     "title": "{panel}2",
+     "hidden": false,
+     "layerData": {
+      "#00befe": {
+       "name": "{Cyan}",
+       "order": 1,
+       "visible": true
+      }
+     },
+     "groupData": {},
+     "extendInfo": {
+      "version": "2.15.17",
+      "minCanvasVersion": "0.0.0",
+      "displayProcessConfigMap": {},
+      "rulerPluginData": {
+       "rulerGuide": []
+      },
+      "type": "2d"
+     },
+     "chunkLayout": {
+      "displayCount": 1,
+      "chunkCount": 1,
+      "chunkIndexes": [
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   "canvases/1e294ed6-5062-4985-926c-4be27ee9ea7e/displays-0.json",
+   {
+    "json": {
+     "canvasId": "1e294ed6-5062-4985-926c-4be27ee9ea7e",
+     "chunkIndex": 0,
+     "displays": [
+      {
+       "id": "89d1bbdf-dcb5-4c4e-9b06-225e4ba568d5",
+       "name": null,
+       "type": "PATH",
+       "x": 0,
+       "y": 0,
+       "angle": 0,
+       "scale": {
+        "x": 1,
+        "y": 1
+       },
+       "skew": {
+        "x": 0,
+        "y": 0
+       },
+       "pivot": {
+        "x": 0,
+        "y": 0
+       },
+       "localSkew": {
+        "x": 0,
+        "y": 0
+       },
+       "offsetX": 0,
+       "offsetY": 0,
+       "lockRatio": true,
+       "isClosePath": true,
+       "zOrder": 0,
+       "groupTag": "1eaee662-da3b-4a0e-8da9-7a9658f7d9ca",
+       "layerTag": "#00befe",
+       "layerColor": "#00befe",
+       "visible": true,
+       "originColor": "#000000",
+       "enableTransform": true,
+       "visibleState": true,
+       "lockState": false,
+       "resourceOrigin": "",
+       "customData": {},
+       "rootComponentId": "",
+       "minCanvasVersion": "0.0.0",
+       "fill": {
+        "paintType": "color",
+        "visible": false,
+        "color": 0,
+        "alpha": 1
+       },
+       "stroke": {
+        "paintType": "color",
+        "visible": true,
+        "color": 0,
+        "alpha": 1,
+        "width": 1,
+        "cap": "butt",
+        "join": "miter",
+        "miterLimit": 4,
+        "alignment": 0.5
+       },
+       "width": 1,
+       "height": 1,
+       "isFill": true,
+       "lineColor": 16426268,
+       "fillColor": "#f9932b",
+       "points": [],
+       "dPath": "M0 0L1 1",
+       "fillRule": "nonzero",
+       "graphicX": 0,
+       "graphicY": 0,
+       "isCompoundPath": false
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "canvases/432542c5-b1e8-48c0-927f-729f6ff02555.json",
+   {
+    "json": {
+     "id": "432542c5-b1e8-48c0-927f-729f6ff02555",
+     "title": "{panel}3",
+     "hidden": false,
+     "layerData": {
+      "#00befe": {
+       "name": "{Cyan}",
+       "order": 1,
+       "visible": true
+      }
+     },
+     "groupData": {},
+     "extendInfo": {
+      "version": "2.15.17",
+      "minCanvasVersion": "0.0.0",
+      "displayProcessConfigMap": {},
+      "rulerPluginData": {
+       "rulerGuide": []
+      },
+      "type": "2d"
+     },
+     "chunkLayout": {
+      "displayCount": 0,
+      "chunkCount": 1,
+      "chunkIndexes": [
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   "canvases/432542c5-b1e8-48c0-927f-729f6ff02555/displays-0.json",
+   {
+    "json": {
+     "canvasId": "432542c5-b1e8-48c0-927f-729f6ff02555",
+     "chunkIndex": 0,
+     "displays": []
+    }
+   }
+  ],
+  [
+   "canvases/a28f4935-c667-491e-b997-5d9bf6fca558.json",
+   {
+    "json": {
+     "id": "a28f4935-c667-491e-b997-5d9bf6fca558",
+     "title": "{panel}4",
+     "hidden": false,
+     "layerData": {
+      "#00befe": {
+       "name": "{Cyan}",
+       "order": 1,
+       "visible": true
+      }
+     },
+     "groupData": {},
+     "extendInfo": {
+      "version": "2.15.17",
+      "minCanvasVersion": "0.0.0",
+      "displayProcessConfigMap": {},
+      "rulerPluginData": {
+       "rulerGuide": []
+      },
+      "type": "2d"
+     },
+     "chunkLayout": {
+      "displayCount": 0,
+      "chunkCount": 1,
+      "chunkIndexes": [
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   "canvases/a28f4935-c667-491e-b997-5d9bf6fca558/displays-0.json",
+   {
+    "json": {
+     "canvasId": "a28f4935-c667-491e-b997-5d9bf6fca558",
+     "chunkIndex": 0,
+     "displays": []
+    }
+   }
+  ],
+  [
+   "devices/device-P2S.json",
+   {
+    "json": {
+     "id": "P2S",
+     "deviceCode": "ZY013",
+     "extId": "P2S",
+     "extName": "P2S",
+     "power": [
+      55
+     ],
+     "processing": {
+      "a9132826-9fa3-4f80-b3b0-e0beba59c9d7": {
+       "id": "a9132826-9fa3-4f80-b3b0-e0beba59c9d7",
+       "activeMode": "LASER_PLANE",
+       "modes": {
+        "LASER_PLANE": {
+         "ignoredDisplayIds": [],
+         "data": {
+          "material": 1137,
+          "thickness": 3,
+          "perimeter": null,
+          "diameter": null,
+          "isProcessByLayer": false,
+          "pathPlanning": "auto",
+          "fillPlanning": "separate",
+          "scanDirection": "topToBottom",
+          "enableOddEvenKerf": true,
+          "focalLen": null,
+          "focalLength": null
+         },
+         "profileRefs": [
+          "profile:06956af2-11d9-44be-93fb-19ec16c4bc55"
+         ],
+         "patches": {},
+         "bindings": [
+          {
+           "bindingId": "binding:c13c4917-47f8-4808-a355-f406fc4e023c",
+           "canvasId": "a9132826-9fa3-4f80-b3b0-e0beba59c9d7",
+           "mode": "LASER_PLANE",
+           "baseProfileId": "profile:06956af2-11d9-44be-93fb-19ec16c4bc55",
+           "displayIds": [
+            "980fedd7-4bf7-420b-a683-6d08ce5b780d"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      "1e294ed6-5062-4985-926c-4be27ee9ea7e": {
+       "id": "1e294ed6-5062-4985-926c-4be27ee9ea7e",
+       "activeMode": "LASER_PLANE",
+       "modes": {
+        "LASER_PLANE": {
+         "ignoredDisplayIds": [],
+         "data": {
+          "material": 0,
+          "thickness": null,
+          "perimeter": null,
+          "diameter": null,
+          "isProcessByLayer": false,
+          "pathPlanning": "auto",
+          "fillPlanning": "separate",
+          "scanDirection": "topToBottom",
+          "enableOddEvenKerf": true,
+          "focalLen": null,
+          "focalLength": null
+         },
+         "profileRefs": [
+          "profile:06956af2-11d9-44be-93fb-19ec16c4bc55"
+         ],
+         "patches": {},
+         "bindings": [
+          {
+           "bindingId": "binding:9d484293-cd8b-4d3c-87b0-42d36f186ed7",
+           "canvasId": "1e294ed6-5062-4985-926c-4be27ee9ea7e",
+           "mode": "LASER_PLANE",
+           "baseProfileId": "profile:06956af2-11d9-44be-93fb-19ec16c4bc55",
+           "displayIds": [
+            "89d1bbdf-dcb5-4c4e-9b06-225e4ba568d5"
+           ]
+          }
+         ]
+        }
+       }
+      },
+      "432542c5-b1e8-48c0-927f-729f6ff02555": {
+       "id": "432542c5-b1e8-48c0-927f-729f6ff02555",
+       "activeMode": "LASER_PLANE",
+       "modes": {
+        "LASER_PLANE": {
+         "ignoredDisplayIds": [],
+         "data": {
+          "material": 1098,
+          "thickness": 1.5,
+          "perimeter": null,
+          "diameter": null,
+          "isProcessByLayer": false,
+          "pathPlanning": "auto",
+          "fillPlanning": "separate",
+          "scanDirection": "topToBottom",
+          "enableOddEvenKerf": true,
+          "focalLen": null,
+          "focalLength": null
+         },
+         "profileRefs": [],
+         "patches": {},
+         "bindings": []
+        }
+       }
+      },
+      "a28f4935-c667-491e-b997-5d9bf6fca558": {
+       "id": "a28f4935-c667-491e-b997-5d9bf6fca558",
+       "activeMode": "LASER_PLANE",
+       "modes": {
+        "LASER_PLANE": {
+         "ignoredDisplayIds": [],
+         "data": {
+          "material": 1,
+          "thickness": 3,
+          "perimeter": null,
+          "diameter": null,
+          "isProcessByLayer": false,
+          "pathPlanning": "auto",
+          "fillPlanning": "separate",
+          "scanDirection": "topToBottom",
+          "enableOddEvenKerf": true,
+          "focalLen": null,
+          "focalLength": null
+         },
+         "profileRefs": [],
+         "patches": {},
+         "bindings": []
+        }
+       }
+      }
+     },
+     "customProjectData": {
+      "materialNameMap": {
+       "a9132826-9fa3-4f80-b3b0-e0beba59c9d7": {
+        "id": 1137,
+        "name": {
+         "cs": "3mm březová překližka",
+         "de": "3mm Birken-Sperrholz",
+         "en": "1/8\"(3mm) Birch Plywood",
+         "es": "Contrachapado de abeto de 3mm",
+         "fr": "3mm Birkenspeicherbois",
+         "id": "Kayu lapis birch 1/8\" (3 mm)",
+         "it": "Plywood di betulla da 3mm",
+         "ja": "3mmバーチ合板",
+         "ko": "3mm 자작나무 합판",
+         "pl": "Sklejka brzozowa 3mm",
+         "ru": "Березовая фанера 3мм",
+         "sl": "3mm breza vezanega lesa",
+         "uk": "Березова фанера 3мм",
+         "vi": "Ván ép birch 1/8\" (3 mm)",
+         "zh": "3mm桦木胶合板",
+         "zh-hant": "3mm桦木胶合板"
+        },
+        "thickness": 3
+       },
+       "432542c5-b1e8-48c0-927f-729f6ff02555": {
+        "id": 1098,
+        "name": {
+         "cs": "Černá PU kůže",
+         "de": "Schwarzes PU Leder",
+         "en": "Black PU Leather",
+         "es": "Cuero PU negro",
+         "fr": "cuir PU Schwarzes",
+         "id": "Kulit PU hitam",
+         "it": "Pelle PU nera",
+         "ja": "黒のPUレザー",
+         "ko": "검정 PU 가죽",
+         "pl": "Czarna skóra PU",
+         "ru": "Черная PU кожа",
+         "sl": "Črno PU usnje",
+         "uk": "Чорна PU шкіра",
+         "vi": "Da PU màu đen",
+         "zh": "黑色PU皮革",
+         "zh-hant": "黑色PU皮革"
+        }
+       },
+       "a28f4935-c667-491e-b997-5d9bf6fca558": {
+        "id": 1,
+        "name": {
+         "en": "Basswood"
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  [
+   "resources/project-cover.png",
+   {
+    "b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+   }
+  ],
+  [
+   "resources/project-cover.png.meta.json",
+   {
+    "json": {
+     "ref": "resources/project-cover.png",
+     "metadata": {
+      "kind": "image",
+      "source": {
+       "type": "workspace",
+       "value": "project-cover.png"
+      },
+      "mimeType": "image/png"
+     }
+    }
+   }
+  ]
+ ],
+ "x1": [
+  [
+   ".format",
+   {
+    "b64": "djI="
+   }
+  ],
+  [
+   "meta/persistence-meta.json",
+   {
+    "json": {
+     "schemaVersion": "2.0.0",
+     "protocol": "xcs-workspace-v2"
+    }
+   }
+  ],
+  [
+   "project.json",
+   {
+    "json": {
+     "__v2__": true,
+     "version": "2.0.0",
+     "schemaMeta": {
+      "schemaVersion": "2.1.0",
+      "format": "directory"
+     },
+     "projectId": "757be2cd-10ef-4bae-a934-f37f3560c7c8",
+     "projectTraceID": "757be2cd-10ef-4bae-a934-f37f3560c7c8",
+     "projectName": "Untitled",
+     "activeCanvasId": "113a34cc-a0ae-4a10-94a4-205baa1be473",
+     "activeDeviceId": "X1",
+     "versionInfo": {
+      "source": "web",
+      "appVersion": "",
+      "savedAt": 1797234350900,
+      "ua": "unofficial-xcs-writer",
+      "minRequiredVersion": "2.6.0",
+      "appMinRequiredVersion": "",
+      "webMinRequiredVersion": ""
+     },
+     "created": 1797234350900,
+     "modify": 1797234350900,
+     "modules": {
+      "canvases": [
+       "113a34cc-a0ae-4a10-94a4-205baa1be473"
+      ],
+      "devices": [
+       "X1"
+      ]
+     },
+     "cover": "resources/project-cover.png",
+     "customProjectData": {
+      "projectTraceID": "757be2cd-10ef-4bae-a934-f37f3560c7c8"
+     }
+    }
+   }
+  ],
+  [
+   "profiles.json",
+   {
+    "json": {
+     "profiles": {
+      "profile:1fd16947-4793-4199-8561-d6c75e068b19": {
+       "id": "profile:1fd16947-4793-4199-8561-d6c75e068b19",
+       "processingType": "VECTOR_CUTTING",
+       "values": {
+        "power": 80,
+        "speed": 10,
+        "laser": "60@red"
+       }
+      },
+      "profile:70e7ac45-40ea-4b2b-b7a7-e1517a1a84f2": {
+       "id": "profile:70e7ac45-40ea-4b2b-b7a7-e1517a1a84f2",
+       "processingType": "VECTOR_ENGRAVING",
+       "values": {
+        "power": 20,
+        "speed": 300,
+        "laser": "5@uv"
+       }
+      }
+     }
+    }
+   }
+  ],
+  [
+   "canvases/113a34cc-a0ae-4a10-94a4-205baa1be473.json",
+   {
+    "json": {
+     "id": "113a34cc-a0ae-4a10-94a4-205baa1be473",
+     "title": "{panel}1",
+     "hidden": false,
+     "layerData": {
+      "#00befe": {
+       "name": "{Cyan}",
+       "order": 1,
+       "visible": true
+      }
+     },
+     "groupData": {},
+     "extendInfo": {
+      "version": "2.15.17",
+      "minCanvasVersion": "0.0.0",
+      "displayProcessConfigMap": {},
+      "rulerPluginData": {
+       "rulerGuide": []
+      },
+      "type": "2d"
+     },
+     "chunkLayout": {
+      "displayCount": 3,
+      "chunkCount": 1,
+      "chunkIndexes": [
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   "canvases/113a34cc-a0ae-4a10-94a4-205baa1be473/displays-0.json",
+   {
+    "json": {
+     "canvasId": "113a34cc-a0ae-4a10-94a4-205baa1be473",
+     "chunkIndex": 0,
+     "displays": [
+      {
+       "id": "24962167-f4d1-48a7-81e4-c3a92e6ee270",
+       "name": null,
+       "type": "PATH",
+       "x": 0,
+       "y": 0,
+       "angle": 0,
+       "scale": {
+        "x": 1,
+        "y": 1
+       },
+       "skew": {
+        "x": 0,
+        "y": 0
+       },
+       "pivot": {
+        "x": 0,
+        "y": 0
+       },
+       "localSkew": {
+        "x": 0,
+        "y": 0
+       },
+       "offsetX": 0,
+       "offsetY": 0,
+       "lockRatio": true,
+       "isClosePath": true,
+       "zOrder": 0,
+       "groupTag": "55d59f08-b564-4167-a788-7ed92c6b4bd3",
+       "layerTag": "#00befe",
+       "layerColor": "#00befe",
+       "visible": true,
+       "originColor": "#000000",
+       "enableTransform": true,
+       "visibleState": true,
+       "lockState": false,
+       "resourceOrigin": "",
+       "customData": {},
+       "rootComponentId": "",
+       "minCanvasVersion": "0.0.0",
+       "fill": {
+        "paintType": "color",
+        "visible": false,
+        "color": 0,
+        "alpha": 1
+       },
+       "stroke": {
+        "paintType": "color",
+        "visible": true,
+        "color": 0,
+        "alpha": 1,
+        "width": 1,
+        "cap": "butt",
+        "join": "miter",
+        "miterLimit": 4,
+        "alignment": 0.5
+       },
+       "width": 1,
+       "height": 1,
+       "isFill": true,
+       "lineColor": 16426268,
+       "fillColor": "#f9932b",
+       "points": [],
+       "dPath": "M0 0L1 1",
+       "fillRule": "nonzero",
+       "graphicX": 0,
+       "graphicY": 0,
+       "isCompoundPath": false
+      },
+      {
+       "id": "9e266a8f-bf3e-44ca-accc-33572e0b830f",
+       "name": null,
+       "type": "PATH",
+       "x": 0,
+       "y": 0,
+       "angle": 0,
+       "scale": {
+        "x": 1,
+        "y": 1
+       },
+       "skew": {
+        "x": 0,
+        "y": 0
+       },
+       "pivot": {
+        "x": 0,
+        "y": 0
+       },
+       "localSkew": {
+        "x": 0,
+        "y": 0
+       },
+       "offsetX": 0,
+       "offsetY": 0,
+       "lockRatio": true,
+       "isClosePath": true,
+       "zOrder": 1,
+       "groupTag": "12713f0b-bef7-4c04-8884-dcf4dfb14635",
+       "layerTag": "#00befe",
+       "layerColor": "#00befe",
+       "visible": true,
+       "originColor": "#000000",
+       "enableTransform": true,
+       "visibleState": true,
+       "lockState": false,
+       "resourceOrigin": "",
+       "customData": {},
+       "rootComponentId": "",
+       "minCanvasVersion": "0.0.0",
+       "fill": {
+        "paintType": "color",
+        "visible": false,
+        "color": 0,
+        "alpha": 1
+       },
+       "stroke": {
+        "paintType": "color",
+        "visible": true,
+        "color": 0,
+        "alpha": 1,
+        "width": 1,
+        "cap": "butt",
+        "join": "miter",
+        "miterLimit": 4,
+        "alignment": 0.5
+       },
+       "width": 2,
+       "height": 2,
+       "isFill": true,
+       "lineColor": 16426268,
+       "fillColor": "#f9932b",
+       "points": [],
+       "dPath": "M0 0L2 2",
+       "fillRule": "nonzero",
+       "graphicX": 0,
+       "graphicY": 0,
+       "isCompoundPath": false
+      },
+      {
+       "id": "6f2a437b-edf8-4963-bfc1-5c24f11fa747",
+       "name": null,
+       "type": "PATH",
+       "x": 0,
+       "y": 0,
+       "angle": 0,
+       "scale": {
+        "x": 1,
+        "y": 1
+       },
+       "skew": {
+        "x": 0,
+        "y": 0
+       },
+       "pivot": {
+        "x": 0,
+        "y": 0
+       },
+       "localSkew": {
+        "x": 0,
+        "y": 0
+       },
+       "offsetX": 0,
+       "offsetY": 0,
+       "lockRatio": true,
+       "isClosePath": true,
+       "zOrder": 2,
+       "groupTag": "bcdfff07-938e-4a5c-9b86-b17c56b843b2",
+       "layerTag": "#00befe",
+       "layerColor": "#00befe",
+       "visible": true,
+       "originColor": "#000000",
+       "enableTransform": true,
+       "visibleState": true,
+       "lockState": false,
+       "resourceOrigin": "",
+       "customData": {},
+       "rootComponentId": "",
+       "minCanvasVersion": "0.0.0",
+       "fill": {
+        "paintType": "color",
+        "visible": false,
+        "color": 0,
+        "alpha": 1
+       },
+       "stroke": {
+        "paintType": "color",
+        "visible": true,
+        "color": 0,
+        "alpha": 1,
+        "width": 1,
+        "cap": "butt",
+        "join": "miter",
+        "miterLimit": 4,
+        "alignment": 0.5
+       },
+       "width": 3,
+       "height": 3,
+       "isFill": true,
+       "lineColor": 16426268,
+       "fillColor": "#f9932b",
+       "points": [],
+       "dPath": "M0 0L3 3",
+       "fillRule": "nonzero",
+       "graphicX": 0,
+       "graphicY": 0,
+       "isCompoundPath": false
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "devices/device-X1.json",
+   {
+    "json": {
+     "id": "X1",
+     "deviceCode": "JS001",
+     "extId": "X1",
+     "extName": "X1",
+     "power": [
+      55,
+      20,
+      30,
+      5,
+      60,
+      0
+     ],
+     "processing": {
+      "113a34cc-a0ae-4a10-94a4-205baa1be473": {
+       "id": "113a34cc-a0ae-4a10-94a4-205baa1be473",
+       "activeMode": "LASER_PLANE",
+       "modes": {
+        "LASER_PLANE": {
+         "ignoredDisplayIds": [],
+         "data": {
+          "material": 0,
+          "thickness": null,
+          "perimeter": null,
+          "diameter": null,
+          "isProcessByLayer": false,
+          "pathPlanning": "auto",
+          "fillPlanning": "separate",
+          "scanDirection": "topToBottom",
+          "enableOddEvenKerf": true,
+          "focalLen": null,
+          "focalLength": null
+         },
+         "profileRefs": [
+          "profile:1fd16947-4793-4199-8561-d6c75e068b19",
+          "profile:70e7ac45-40ea-4b2b-b7a7-e1517a1a84f2"
+         ],
+         "patches": {},
+         "bindings": [
+          {
+           "bindingId": "binding:07ac70cb-e29e-4377-90f5-f22564014a1f",
+           "canvasId": "113a34cc-a0ae-4a10-94a4-205baa1be473",
+           "mode": "LASER_PLANE",
+           "baseProfileId": "profile:1fd16947-4793-4199-8561-d6c75e068b19",
+           "displayIds": [
+            "24962167-f4d1-48a7-81e4-c3a92e6ee270",
+            "6f2a437b-edf8-4963-bfc1-5c24f11fa747"
+           ]
+          },
+          {
+           "bindingId": "binding:8cb7e732-b760-4b30-90db-6c8795af2f48",
+           "canvasId": "113a34cc-a0ae-4a10-94a4-205baa1be473",
+           "mode": "LASER_PLANE",
+           "baseProfileId": "profile:70e7ac45-40ea-4b2b-b7a7-e1517a1a84f2",
+           "displayIds": [
+            "9e266a8f-bf3e-44ca-accc-33572e0b830f"
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  [
+   "resources/project-cover.png",
+   {
+    "b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+   }
+  ],
+  [
+   "resources/project-cover.png.meta.json",
+   {
+    "json": {
+     "ref": "resources/project-cover.png",
+     "metadata": {
+      "kind": "image",
+      "source": {
+       "type": "workspace",
+       "value": "project-cover.png"
+      },
+      "mimeType": "image/png"
+     }
+    }
+   }
+  ]
+ ],
+ "x1NoModule": [
+  [
+   ".format",
+   {
+    "b64": "djI="
+   }
+  ],
+  [
+   "meta/persistence-meta.json",
+   {
+    "json": {
+     "schemaVersion": "2.0.0",
+     "protocol": "xcs-workspace-v2"
+    }
+   }
+  ],
+  [
+   "project.json",
+   {
+    "json": {
+     "__v2__": true,
+     "version": "2.0.0",
+     "schemaMeta": {
+      "schemaVersion": "2.1.0",
+      "format": "directory"
+     },
+     "projectId": "95f0448d-bd56-44e6-93ad-62d7de9c99bf",
+     "projectTraceID": "95f0448d-bd56-44e6-93ad-62d7de9c99bf",
+     "projectName": "Untitled",
+     "activeCanvasId": "5b7b2aac-4a6a-4c60-9d27-fe2cc2158f77",
+     "activeDeviceId": "X1",
+     "versionInfo": {
+      "source": "web",
+      "appVersion": "",
+      "savedAt": 1797234350901,
+      "ua": "unofficial-xcs-writer",
+      "minRequiredVersion": "2.6.0",
+      "appMinRequiredVersion": "",
+      "webMinRequiredVersion": ""
+     },
+     "created": 1797234350901,
+     "modify": 1797234350901,
+     "modules": {
+      "canvases": [
+       "5b7b2aac-4a6a-4c60-9d27-fe2cc2158f77"
+      ],
+      "devices": [
+       "X1"
+      ]
+     },
+     "cover": "resources/project-cover.png",
+     "customProjectData": {
+      "projectTraceID": "95f0448d-bd56-44e6-93ad-62d7de9c99bf"
+     }
+    }
+   }
+  ],
+  [
+   "profiles.json",
+   {
+    "json": {
+     "profiles": {
+      "profile:455adab3-b1cf-4362-a047-4e35275c7fb5": {
+       "id": "profile:455adab3-b1cf-4362-a047-4e35275c7fb5",
+       "processingType": "VECTOR_CUTTING",
+       "values": {
+        "power": 80,
+        "speed": 10
+       }
+      }
+     }
+    }
+   }
+  ],
+  [
+   "canvases/5b7b2aac-4a6a-4c60-9d27-fe2cc2158f77.json",
+   {
+    "json": {
+     "id": "5b7b2aac-4a6a-4c60-9d27-fe2cc2158f77",
+     "title": "{panel}1",
+     "hidden": false,
+     "layerData": {
+      "#00befe": {
+       "name": "{Cyan}",
+       "order": 1,
+       "visible": true
+      }
+     },
+     "groupData": {},
+     "extendInfo": {
+      "version": "2.15.17",
+      "minCanvasVersion": "0.0.0",
+      "displayProcessConfigMap": {},
+      "rulerPluginData": {
+       "rulerGuide": []
+      },
+      "type": "2d"
+     },
+     "chunkLayout": {
+      "displayCount": 1,
+      "chunkCount": 1,
+      "chunkIndexes": [
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   "canvases/5b7b2aac-4a6a-4c60-9d27-fe2cc2158f77/displays-0.json",
+   {
+    "json": {
+     "canvasId": "5b7b2aac-4a6a-4c60-9d27-fe2cc2158f77",
+     "chunkIndex": 0,
+     "displays": [
+      {
+       "id": "994550ad-8866-4058-a866-bde2323680fa",
+       "name": null,
+       "type": "PATH",
+       "x": 0,
+       "y": 0,
+       "angle": 0,
+       "scale": {
+        "x": 1,
+        "y": 1
+       },
+       "skew": {
+        "x": 0,
+        "y": 0
+       },
+       "pivot": {
+        "x": 0,
+        "y": 0
+       },
+       "localSkew": {
+        "x": 0,
+        "y": 0
+       },
+       "offsetX": 0,
+       "offsetY": 0,
+       "lockRatio": true,
+       "isClosePath": true,
+       "zOrder": 0,
+       "groupTag": "f8ed1b52-594a-4e5c-a881-a68d32d65240",
+       "layerTag": "#00befe",
+       "layerColor": "#00befe",
+       "visible": true,
+       "originColor": "#000000",
+       "enableTransform": true,
+       "visibleState": true,
+       "lockState": false,
+       "resourceOrigin": "",
+       "customData": {},
+       "rootComponentId": "",
+       "minCanvasVersion": "0.0.0",
+       "fill": {
+        "paintType": "color",
+        "visible": false,
+        "color": 0,
+        "alpha": 1
+       },
+       "stroke": {
+        "paintType": "color",
+        "visible": true,
+        "color": 0,
+        "alpha": 1,
+        "width": 1,
+        "cap": "butt",
+        "join": "miter",
+        "miterLimit": 4,
+        "alignment": 0.5
+       },
+       "width": 1,
+       "height": 1,
+       "isFill": true,
+       "lineColor": 16426268,
+       "fillColor": "#f9932b",
+       "points": [],
+       "dPath": "M0 0L1 1",
+       "fillRule": "nonzero",
+       "graphicX": 0,
+       "graphicY": 0,
+       "isCompoundPath": false
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "devices/device-X1.json",
+   {
+    "json": {
+     "id": "X1",
+     "deviceCode": "JS001",
+     "extId": "X1",
+     "extName": "X1",
+     "power": [
+      55,
+      20,
+      30,
+      5,
+      60,
+      0
+     ],
+     "processing": {
+      "5b7b2aac-4a6a-4c60-9d27-fe2cc2158f77": {
+       "id": "5b7b2aac-4a6a-4c60-9d27-fe2cc2158f77",
+       "activeMode": "LASER_PLANE",
+       "modes": {
+        "LASER_PLANE": {
+         "ignoredDisplayIds": [],
+         "data": {
+          "material": 0,
+          "thickness": null,
+          "perimeter": null,
+          "diameter": null,
+          "isProcessByLayer": false,
+          "pathPlanning": "auto",
+          "fillPlanning": "separate",
+          "scanDirection": "topToBottom",
+          "enableOddEvenKerf": true,
+          "focalLen": null,
+          "focalLength": null
+         },
+         "profileRefs": [
+          "profile:455adab3-b1cf-4362-a047-4e35275c7fb5"
+         ],
+         "patches": {},
+         "bindings": [
+          {
+           "bindingId": "binding:1eaf2592-c0f8-4428-8231-711045f0fb08",
+           "canvasId": "5b7b2aac-4a6a-4c60-9d27-fe2cc2158f77",
+           "mode": "LASER_PLANE",
+           "baseProfileId": "profile:455adab3-b1cf-4362-a047-4e35275c7fb5",
+           "displayIds": [
+            "994550ad-8866-4058-a866-bde2323680fa"
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  [
+   "resources/project-cover.png",
+   {
+    "b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+   }
+  ],
+  [
+   "resources/project-cover.png.meta.json",
+   {
+    "json": {
+     "ref": "resources/project-cover.png",
+     "metadata": {
+      "kind": "image",
+      "source": {
+       "type": "workspace",
+       "value": "project-cover.png"
+      },
+      "mimeType": "image/png"
+     }
+    }
+   }
+  ]
+ ],
+ "x1Power": [
+  [
+   ".format",
+   {
+    "b64": "djI="
+   }
+  ],
+  [
+   "meta/persistence-meta.json",
+   {
+    "json": {
+     "schemaVersion": "2.0.0",
+     "protocol": "xcs-workspace-v2"
+    }
+   }
+  ],
+  [
+   "project.json",
+   {
+    "json": {
+     "__v2__": true,
+     "version": "2.0.0",
+     "schemaMeta": {
+      "schemaVersion": "2.1.0",
+      "format": "directory"
+     },
+     "projectId": "8df65fc1-2f10-44eb-9cbc-c537481646c6",
+     "projectTraceID": "8df65fc1-2f10-44eb-9cbc-c537481646c6",
+     "projectName": "Untitled",
+     "activeCanvasId": "a3c966a8-d722-4fa4-b68c-6ba43f484a10",
+     "activeDeviceId": "X1",
+     "versionInfo": {
+      "source": "web",
+      "appVersion": "",
+      "savedAt": 1797234350903,
+      "ua": "unofficial-xcs-writer",
+      "minRequiredVersion": "2.6.0",
+      "appMinRequiredVersion": "",
+      "webMinRequiredVersion": ""
+     },
+     "created": 1797234350903,
+     "modify": 1797234350903,
+     "modules": {
+      "canvases": [
+       "a3c966a8-d722-4fa4-b68c-6ba43f484a10"
+      ],
+      "devices": [
+       "X1"
+      ]
+     },
+     "cover": "resources/project-cover.png",
+     "customProjectData": {
+      "projectTraceID": "8df65fc1-2f10-44eb-9cbc-c537481646c6"
+     }
+    }
+   }
+  ],
+  [
+   "profiles.json",
+   {
+    "json": {
+     "profiles": {
+      "profile:4f8a4c0a-d528-4309-82a2-5e7d55e50e27": {
+       "id": "profile:4f8a4c0a-d528-4309-82a2-5e7d55e50e27",
+       "processingType": "VECTOR_CUTTING",
+       "values": {
+        "power": 80,
+        "speed": 10
+       }
+      }
+     }
+    }
+   }
+  ],
+  [
+   "canvases/a3c966a8-d722-4fa4-b68c-6ba43f484a10.json",
+   {
+    "json": {
+     "id": "a3c966a8-d722-4fa4-b68c-6ba43f484a10",
+     "title": "{panel}1",
+     "hidden": false,
+     "layerData": {
+      "#00befe": {
+       "name": "{Cyan}",
+       "order": 1,
+       "visible": true
+      }
+     },
+     "groupData": {},
+     "extendInfo": {
+      "version": "2.15.17",
+      "minCanvasVersion": "0.0.0",
+      "displayProcessConfigMap": {},
+      "rulerPluginData": {
+       "rulerGuide": []
+      },
+      "type": "2d"
+     },
+     "chunkLayout": {
+      "displayCount": 1,
+      "chunkCount": 1,
+      "chunkIndexes": [
+       0
+      ]
+     }
+    }
+   }
+  ],
+  [
+   "canvases/a3c966a8-d722-4fa4-b68c-6ba43f484a10/displays-0.json",
+   {
+    "json": {
+     "canvasId": "a3c966a8-d722-4fa4-b68c-6ba43f484a10",
+     "chunkIndex": 0,
+     "displays": [
+      {
+       "id": "7781b8fa-a49b-4a6c-857e-ada50db5c1e3",
+       "name": null,
+       "type": "PATH",
+       "x": 0,
+       "y": 0,
+       "angle": 0,
+       "scale": {
+        "x": 1,
+        "y": 1
+       },
+       "skew": {
+        "x": 0,
+        "y": 0
+       },
+       "pivot": {
+        "x": 0,
+        "y": 0
+       },
+       "localSkew": {
+        "x": 0,
+        "y": 0
+       },
+       "offsetX": 0,
+       "offsetY": 0,
+       "lockRatio": true,
+       "isClosePath": true,
+       "zOrder": 0,
+       "groupTag": "38b6b4ee-f62c-4eeb-9255-2f1d9ce07048",
+       "layerTag": "#00befe",
+       "layerColor": "#00befe",
+       "visible": true,
+       "originColor": "#000000",
+       "enableTransform": true,
+       "visibleState": true,
+       "lockState": false,
+       "resourceOrigin": "",
+       "customData": {},
+       "rootComponentId": "",
+       "minCanvasVersion": "0.0.0",
+       "fill": {
+        "paintType": "color",
+        "visible": false,
+        "color": 0,
+        "alpha": 1
+       },
+       "stroke": {
+        "paintType": "color",
+        "visible": true,
+        "color": 0,
+        "alpha": 1,
+        "width": 1,
+        "cap": "butt",
+        "join": "miter",
+        "miterLimit": 4,
+        "alignment": 0.5
+       },
+       "width": 1,
+       "height": 1,
+       "isFill": true,
+       "lineColor": 16426268,
+       "fillColor": "#f9932b",
+       "points": [],
+       "dPath": "M0 0L1 1",
+       "fillRule": "nonzero",
+       "graphicX": 0,
+       "graphicY": 0,
+       "isCompoundPath": false
+      }
+     ]
+    }
+   }
+  ],
+  [
+   "devices/device-X1.json",
+   {
+    "json": {
+     "id": "X1",
+     "deviceCode": "JS001",
+     "extId": "X1",
+     "extName": "X1",
+     "power": [
+      30
+     ],
+     "processing": {
+      "a3c966a8-d722-4fa4-b68c-6ba43f484a10": {
+       "id": "a3c966a8-d722-4fa4-b68c-6ba43f484a10",
+       "activeMode": "LASER_PLANE",
+       "modes": {
+        "LASER_PLANE": {
+         "ignoredDisplayIds": [],
+         "data": {
+          "material": 0,
+          "thickness": null,
+          "perimeter": null,
+          "diameter": null,
+          "isProcessByLayer": false,
+          "pathPlanning": "auto",
+          "fillPlanning": "separate",
+          "scanDirection": "topToBottom",
+          "enableOddEvenKerf": true,
+          "focalLen": null,
+          "focalLength": null
+         },
+         "profileRefs": [
+          "profile:4f8a4c0a-d528-4309-82a2-5e7d55e50e27"
+         ],
+         "patches": {},
+         "bindings": [
+          {
+           "bindingId": "binding:a7c0a2c9-bfea-4470-96c2-735302de4e34",
+           "canvasId": "a3c966a8-d722-4fa4-b68c-6ba43f484a10",
+           "mode": "LASER_PLANE",
+           "baseProfileId": "profile:4f8a4c0a-d528-4309-82a2-5e7d55e50e27",
+           "displayIds": [
+            "7781b8fa-a49b-4a6c-857e-ada50db5c1e3"
+           ]
+          }
+         ]
+        }
+       }
+      }
+     }
+    }
+   }
+  ],
+  [
+   "resources/project-cover.png",
+   {
+    "b64": "iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg=="
+   }
+  ],
+  [
+   "resources/project-cover.png.meta.json",
+   {
+    "json": {
+     "ref": "resources/project-cover.png",
+     "metadata": {
+      "kind": "image",
+      "source": {
+       "type": "workspace",
+       "value": "project-cover.png"
+      },
+      "mimeType": "image/png"
+     }
+    }
+   }
+  ]
+ ],
+ "x1Xcs": {
+  "canvasId": "7f560c26-b72e-43ef-ab8a-6359dd3f60d2",
+  "canvas": [
+   {
+    "id": "7f560c26-b72e-43ef-ab8a-6359dd3f60d2",
+    "title": "{panel}1",
+    "layerData": {
+     "#00befe": {
+      "name": "{Cyan}",
+      "order": 1,
+      "visible": true
+     }
+    },
+    "groupData": {},
+    "displays": [
+     {
+      "id": "2b75868d-df46-4ac8-9db7-9f093795f0d8",
+      "name": null,
+      "type": "PATH",
+      "x": 0,
+      "y": 0,
+      "angle": 0,
+      "scale": {
+       "x": 1,
+       "y": 1
+      },
+      "skew": {
+       "x": 0,
+       "y": 0
+      },
+      "pivot": {
+       "x": 0,
+       "y": 0
+      },
+      "localSkew": {
+       "x": 0,
+       "y": 0
+      },
+      "offsetX": 0,
+      "offsetY": 0,
+      "lockRatio": true,
+      "isClosePath": true,
+      "zOrder": 0,
+      "groupTag": "58f4d519-7d7d-4d2e-a4df-5f04bed22a95",
+      "layerTag": "#00befe",
+      "layerColor": "#00befe",
+      "visible": true,
+      "originColor": "#000000",
+      "enableTransform": true,
+      "visibleState": true,
+      "lockState": false,
+      "resourceOrigin": "",
+      "customData": {},
+      "rootComponentId": "",
+      "minCanvasVersion": "0.0.0",
+      "fill": {
+       "paintType": "color",
+       "visible": false,
+       "color": 0,
+       "alpha": 1
+      },
+      "stroke": {
+       "paintType": "color",
+       "visible": true,
+       "color": 0,
+       "alpha": 1,
+       "width": 1,
+       "cap": "butt",
+       "join": "miter",
+       "miterLimit": 4,
+       "alignment": 0.5
+      },
+      "width": 1,
+      "height": 1,
+      "isFill": true,
+      "lineColor": 16426268,
+      "fillColor": "#f9932b",
+      "points": [],
+      "dPath": "M0 0L1 1",
+      "fillRule": "nonzero",
+      "graphicX": 0,
+      "graphicY": 0,
+      "isCompoundPath": false
+     }
+    ],
+    "extendInfo": {
+     "version": "2.15.17",
+     "minCanvasVersion": "0.0.0",
+     "displayProcessConfigMap": {},
+     "rulerPluginData": {
+      "rulerGuide": []
+     },
+     "gridOptions": {
+      "color": "normal",
+      "isShow": true
+     }
+    }
+   }
+  ],
+  "extId": "X1",
+  "extName": "X1",
+  "device": {
+   "id": "X1",
+   "power": 55,
+   "data": {
+    "dataType": "Map",
+    "value": []
+   },
+   "materialList": [],
+   "materialTypeList": [],
+   "customProjectData": {}
+  },
+  "version": "1.1.10",
+  "created": 1797234350904,
+  "modify": 1797234350904,
+  "ua": "unofficial-xcs-writer",
+  "meta": [],
+  "cover": "data:image/png;base64,iVBORw0KGgoAAAANSUhEUgAAAAEAAAABCAYAAAAfFcSJAAAADUlEQVR42mNk+M9QDwADhgGAWjR9awAAAABJRU5ErkJggg==",
+  "minRequiredVersion": "2.6.0",
+  "appMinRequiredVersion": "",
+  "webMinRequiredVersion": "",
+  "projectTraceID": "bc623543-c3d6-4b8b-895a-6d5609232f84"
+ },
+ "errors": {
+  "unknownMaterial": "Unknown material \"Nope\". Use a key of XTOOL_MATERIALS (\"1/8\"(3mm) Birch Plywood\", \"1/8\"(3mm) Black Acrylic\", \"Black PU Leather\", \"Black Silicone\", \"Blue Denim\", \"Clear Soda-Lime Glass\", \"1/8\"(3mm) Clear Transparent Acrylic\", \"Grey Laser Engraving Rubber Sheet\", \"Red Cardstock-9oz(300g)\", \"Silver Anodized Aluminum\", \"Square Rock Coaster\") or pass a MaterialProfile object.",
+  "badThickness": "Material thickness must be a positive number of mm, got 0.",
+  "badThicknessNaN": "Material thickness must be a positive number of mm, got NaN.",
+  "noModules": "laserModule \"MOPA 60W\" was given, but machine \"P2S\" has no laser modules.",
+  "noModulesRaw": "laserModule \"MOPA 60W\" was given, but machine \"unknown\" has no laser modules.",
+  "unknownModule": "Unknown laserModule \"CO2\" for X1. Expected one of: Fiber 30W, MOPA 60W, UV 5W."
+ }
+}

@@ -7,14 +7,16 @@ plus the top-level fields xTool Studio expects. Save it as `.xcs` with
 
 from __future__ import annotations
 
+import math
 import time
 from collections.abc import Mapping
 from dataclasses import dataclass, field
 from typing import Self
 
 from ._jsutil import encode_json, generate_uuid, to_json
-from .errors import XcsVariableError
+from .errors import XcsBuildError, XcsVariableError
 from .machines import XTOOL_MACHINES, MachineProfile
+from .materials import XTOOL_MATERIALS, MaterialProfile
 from .types import (
     Align,
     BitmapDisplayObject,
@@ -28,6 +30,7 @@ from .types import (
     Processing,
     TextDisplayObject,
     XCSFile,
+    XsCanvasMaterial,
     XsCanvasVariables,
     XsProcessingBinding,
     XsVariableDefinition,
@@ -72,6 +75,7 @@ class _CanvasState:
     variables: XsCanvasVariables
     displays: list[DisplayDict] = field(default_factory=list)
     layers: dict[str, Layer] = field(default_factory=dict)
+    material: XsCanvasMaterial | None = None
 
 
 class XCSGenerator:
@@ -86,8 +90,17 @@ class XCSGenerator:
             power, a `MachineProfile` for a machine not in the catalog,
             or any other string to use it as a raw device id.
         device_power: Overrides the machine's default power.
+        laser_module: For a modular machine (one whose `MachineProfile`
+            has `laser_modules`, e.g. `"X1"`), the fitted laser module by
+            name, e.g. `"MOPA 60W"`. Every `processing` profile then gets
+            that module's `laser` value, unless its `values` already set
+            `laser`. Only `.xs` output uses this.
         canvas_width: Canvas width in mm (default 400).
         canvas_height: Canvas height in mm (default 400).
+
+    Raises:
+        XcsBuildError: `laser_module` is given for a machine without laser
+            modules, or is not one of the machine's modules.
     """
 
     def __init__(
@@ -96,6 +109,7 @@ class XCSGenerator:
         device_power: float | None = None,
         canvas_width: float | None = None,
         canvas_height: float | None = None,
+        laser_module: str | None = None,
     ) -> None:
         machine = self._resolve_machine(device_id)
         resolved_id = (
@@ -106,6 +120,12 @@ class XCSGenerator:
         self.ext_name: str = machine.ext_name if machine else resolved_id
         self.device_code: str | None = machine.device_code if machine else None
         self.device_power: float = device_power or (machine.default_power if machine else 0) or 55
+        # The machine's full `power` array, unless `device_power` overrides it.
+        self.device_powers: tuple[float, ...] | None = (
+            None if device_power else (machine.powers if machine else None)
+        )
+        # The `laser` value of `laser_module`, added to every processing profile.
+        self.laser_value: str | None = self._resolve_laser_module(machine, laser_module)
         self.canvas_width: float = canvas_width or 400
         self.canvas_height: float = canvas_height or 400
 
@@ -162,6 +182,63 @@ class XCSGenerator:
         row = to_variable_row(XsVariableRow(dict(values), repeat))
         self._current.variables.rows.append(row)
         return self
+
+    def set_material(self, material: str | MaterialProfile, thickness: float | None = None) -> Self:
+        """Selects the current canvas's material.
+
+        `material` is a `XTOOL_MATERIALS` key such as
+        `'1/8"(3mm) Birch Plywood'`, or a `MaterialProfile` for a material
+        not in the catalog. `thickness` (mm) defaults to the material's
+        own. This labels the canvas with the material in xTool Studio; it
+        does not apply xTool's recommended power and speed, which still
+        come from each display's `processing`. Only `.xs` output uses this.
+
+        Raises:
+            XcsBuildError: The material is unknown, or `thickness` is not
+                a positive number.
+        """
+        profile = XTOOL_MATERIALS.get(material) if isinstance(material, str) else material
+        if profile is None:
+            known = ", ".join(f'"{key}"' for key in XTOOL_MATERIALS)
+            raise XcsBuildError(
+                f'Unknown material "{material}". Use a key of XTOOL_MATERIALS ({known}) '
+                "or pass a MaterialProfile object."
+            )
+        if thickness is not None and not (
+            isinstance(thickness, int | float)
+            and not isinstance(thickness, bool)
+            and math.isfinite(thickness)
+            and thickness > 0
+        ):
+            raise XcsBuildError(
+                f"Material thickness must be a positive number of mm, got {thickness}."
+            )
+        self._current.material = XsCanvasMaterial(
+            canvas_id=self._current.canvas["id"], material=profile, thickness=thickness
+        )
+        return self
+
+    @staticmethod
+    def _resolve_laser_module(
+        machine: MachineProfile | None, laser_module: str | None
+    ) -> str | None:
+        """Maps `laser_module` to its `laser` value, or raises if the machine lacks it."""
+        if laser_module is None:
+            return None
+        modules = machine.laser_modules if machine else None
+        if not modules:
+            machine_name = machine.name if machine else "unknown"
+            raise XcsBuildError(
+                f'laser_module "{laser_module}" was given, but machine "{machine_name}" '
+                "has no laser modules."
+            )
+        laser = modules.get(laser_module)
+        if laser is None:
+            raise XcsBuildError(
+                f'Unknown laser_module "{laser_module}" for {machine.name if machine else ""}. '
+                f"Expected one of: {', '.join(modules)}."
+            )
+        return laser
 
     @staticmethod
     def _resolve_machine(device_id: str | MachineProfile | None) -> MachineProfile | None:
@@ -482,18 +559,24 @@ class XCSGenerator:
     def to_xs_bytes(self) -> bytes:
         """The project as a `.xs` (v2 workspace) ZIP archive.
 
-        Includes processing profiles and xTool Studio variables.
+        Includes processing profiles, xTool Studio variables and materials.
         """
         return build_xs_archive(
             self.generate(),
             list(self._processing_bindings.values()),
             self.device_code,
             [state.variables for state in self._canvases],
+            [state.material for state in self._canvases if state.material is not None],
+            self.device_powers,
         )
 
     def _register_processing(self, display_id: str, processing: Processing | None) -> None:
         if processing is None:
             return
+        if self.laser_value is not None and "laser" not in processing.values:
+            processing = Processing(
+                processing.processing_type, {**processing.values, "laser": self.laser_value}
+            )
         canvas_id = self._current.canvas["id"]
         key = to_json([canvas_id, processing.processing_type, dict(processing.values)])
         existing = self._processing_bindings.get(key)
@@ -551,6 +634,22 @@ class XCSGenerator:
         }
 
 
-def create_xcs(device_id: str | MachineProfile = "P2S") -> XCSGenerator:
-    """Starts a new, empty project for `device_id` (see `XCSGenerator`)."""
-    return XCSGenerator(device_id=device_id)
+def create_xcs(
+    device_id: str | MachineProfile = "P2S",
+    *,
+    device_power: float | None = None,
+    canvas_width: float | None = None,
+    canvas_height: float | None = None,
+    laser_module: str | None = None,
+) -> XCSGenerator:
+    """Starts a new, empty project for `device_id` (see `XCSGenerator`).
+
+    For example, `create_xcs("X1", laser_module="MOPA 60W")`.
+    """
+    return XCSGenerator(
+        device_id=device_id,
+        device_power=device_power,
+        canvas_width=canvas_width,
+        canvas_height=canvas_height,
+        laser_module=laser_module,
+    )

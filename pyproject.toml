@@ -4,7 +4,7 @@ build-backend = "hatchling.build"
 
 [project]
 name = "unofficial-xcs-writer"
-version = "0.2.0"
+version = "0.3.0"
 description = "Read, write, build, and apply variable substitution to xTool Creative Space .xcs and .xs files, with real glyph outline extraction for text"
 readme = "README.md"
 license = "Apache-2.0"
@@ -64,6 +64,10 @@ exclude = ["*.md"]
 
 [tool.ruff.lint]
 select = ["E", "F", "W", "I", "UP", "B", "SIM", "RUF"]
+
+[tool.ruff.lint.per-file-ignores]
+# Localized material names (Cyrillic and so on) are real data, not look-alikes.
+"src/unofficial_xcs_writer/materials.py" = ["RUF001"]
 
 [tool.mypy]
 python_version = "3.11"

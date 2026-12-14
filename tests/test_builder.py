@@ -15,7 +15,7 @@ from unofficial_xcs_writer import (
 
 
 def test_machine_catalog() -> None:
-    assert len(XTOOL_MACHINES) == 13
+    assert len(XTOOL_MACHINES) == 14
     project = create_xcs("F2 Ultra UV").generate()
     assert project["extId"] == "GS009-CLASS-4"
     assert project["extName"] == "F2 Ultra UV"

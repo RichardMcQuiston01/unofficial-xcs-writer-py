@@ -25,7 +25,7 @@ import json
 import re
 import time
 import zipfile
-from collections.abc import Iterable, Mapping
+from collections.abc import Iterable, Mapping, Sequence
 from typing import Any
 
 from ._jsutil import encode_json, generate_uuid, to_json
@@ -36,6 +36,7 @@ from .types import (
     VariableLike,
     XcsDisplay,
     XCSFile,
+    XsCanvasMaterial,
     XsCanvasVariableData,
     XsCanvasVariables,
     XsProcessingBinding,
@@ -344,8 +345,16 @@ def _cover_entries(cover_data_url: str) -> dict[str, bytes]:
 
 
 def _laser_plane_processing(
-    canvas_id: str, profile_refs: list[str], bindings: list[dict[str, Any]]
+    canvas_id: str,
+    profile_refs: list[str],
+    bindings: list[dict[str, Any]],
+    material: XsCanvasMaterial | None = None,
 ) -> dict[str, Any]:
+    thickness = None
+    if material is not None:
+        thickness = (
+            material.thickness if material.thickness is not None else material.material.thickness
+        )
     return {
         "id": canvas_id,
         "activeMode": "LASER_PLANE",
@@ -353,8 +362,8 @@ def _laser_plane_processing(
             "LASER_PLANE": {
                 "ignoredDisplayIds": [],
                 "data": {
-                    "material": 0,
-                    "thickness": None,
+                    "material": material.material.id if material is not None else 0,
+                    "thickness": thickness,
                     "perimeter": None,
                     "diameter": None,
                     "isProcessByLayer": False,
@@ -378,6 +387,8 @@ def build_xs_archive(
     processing_bindings: Iterable[XsProcessingBinding] | None = None,
     device_code: str | None = None,
     variables: Iterable[XsCanvasVariables] | None = None,
+    materials: Iterable[XsCanvasMaterial] | None = None,
+    device_powers: Sequence[float] | None = None,
 ) -> bytes:
     """Packages a generated project (from `XCSGenerator.generate()`) as a `.xs` archive.
 
@@ -391,10 +402,17 @@ def build_xs_archive(
     Studio. `device_code` defaults to `file["device"]["id"]`.
     `variables` adds xTool Studio's native "Variable Design" data (see
     variables.py); with none, no `batchData` is written at all.
+    `materials` (see `XCSGenerator.set_material`) sets a canvas's
+    `material` and `thickness` and adds its `materialNameMap` entry (see
+    materials.py). A canvas without one keeps `material: 0` and
+    `thickness: null`; with none at all, the device file has no
+    `customProjectData`. `device_powers` (a `MachineProfile`'s `powers`)
+    replaces the device file's `power` array, which is otherwise
+    `[file["device"]["power"]]`.
 
     Raises:
         XcsBuildError: The project has no canvas, or a processing binding
-            targets a canvas that is not in it.
+            or material targets a canvas that is not in it.
         XcsVariableError: Variables target a missing canvas, a missing or
             non-TEXT display, or reuse a name.
     """
@@ -412,6 +430,23 @@ def build_xs_archive(
             raise XcsVariableError(
                 f"Variables target canvas {entry.canvas_id}, which is not in the project."
             )
+
+    material_list = list(materials or [])
+    material_name_map: dict[str, Any] = {}
+    for selected in material_list:
+        if selected.canvas_id not in canvas_ids:
+            raise XcsBuildError(
+                f"Material targets canvas {selected.canvas_id}, which is not in the project."
+            )
+        material_name_map[selected.canvas_id] = {
+            "id": selected.material.id,
+            "name": dict(selected.material.names),
+            **(
+                {"thickness": selected.material.name_map_thickness}
+                if selected.material.name_map_thickness is not None
+                else {}
+            ),
+        }
 
     canvas_entries: dict[str, bytes] = {}
     device_processing: dict[str, Any] = {}
@@ -451,8 +486,11 @@ def build_xs_archive(
             {"canvasId": canvas_id, "chunkIndex": 0, "displays": displays}
         )
         profile_refs, device_bindings = by_canvas[canvas_id]
+        canvas_material = next(
+            (entry for entry in material_list if entry.canvas_id == canvas_id), None
+        )
         device_processing[canvas_id] = _laser_plane_processing(
-            canvas_id, profile_refs, device_bindings
+            canvas_id, profile_refs, device_bindings, canvas_material
         )
 
     entries: dict[str, bytes] = {
@@ -494,8 +532,15 @@ def build_xs_archive(
                 "deviceCode": device_code if device_code is not None else device_id,
                 "extId": file["extId"],
                 "extName": file["extName"],
-                "power": [file["device"]["power"]],
+                "power": (
+                    list(device_powers) if device_powers is not None else [file["device"]["power"]]
+                ),
                 "processing": device_processing,
+                **(
+                    {"customProjectData": {"materialNameMap": material_name_map}}
+                    if material_list
+                    else {}
+                ),
             }
         ),
         **_cover_entries(file["cover"]),

@@ -9,11 +9,11 @@
 
 ## Table of Contents
 
-| [Overview](#overview) | [Features](#features) | [Getting Started](#getting-started) | [Supported Machines](#supported-machines) | [Known Limitations](#known-limitations) | [More Information](#more-information) | [Development](#development) | [Buy Me a Coffee](#buy-me-a-coffee) | [License](#license) | [Copyright](#copyright) |
+| [Overview](#overview) | [Features](#features) | [Getting Started](#getting-started) | [Supported Machines](#supported-machines) | [Supported Materials](#supported-materials) | [Known Limitations](#known-limitations) | [More Information](#more-information) | [Development](#development) | [Buy Me a Coffee](#buy-me-a-coffee) | [License](#license) | [Copyright](#copyright) |
 
 ## Overview
 
-This is a Python library for xTool project files. It reads, builds, and fills in templates for `.xcs` and `.xs` files. It is a port of the npm package [`@richardmcquiston01/unofficial-xcs-writer`](https://www.npmjs.com/package/@richardmcquiston01/unofficial-xcs-writer) (version 0.9.0), and it writes the same output.
+This is a Python library for xTool project files. It reads, builds, and fills in templates for `.xcs` and `.xs` files. It is a port of the npm package [`@richardmcquiston01/unofficial-xcs-writer`](https://www.npmjs.com/package/@richardmcquiston01/unofficial-xcs-writer) (version 0.10.0, plus the X1 support from its next release), and it writes the same output.
 
 An `.xcs` file is plain JSON. An `.xs` file is a ZIP archive of JSON files. xTool Studio 1.7 and newer saves `.xs` by default. It can still open `.xcs` files but can no longer save them.
 
@@ -27,7 +27,8 @@ An `.xcs` file is plain JSON. An `.xs` file is a ZIP archive of JSON files. xToo
 - Build projects with more than one canvas.
 - Read, create, and fill xTool Studio's own variables (Variable Design) in `.xs` files.
 - Save the project as `.xcs` or `.xs`.
-- Pick a target machine from a list of 13 xTool devices.
+- Pick a target machine from a list of 14 xTool devices, including the X1 and its laser modules.
+- Pick a material for each canvas in `.xs` output from a list of 11 xTool materials.
 - Set power and speed for each object in `.xs` output.
 
 [Back to Top](#table-of-contents)
@@ -168,16 +169,79 @@ Keep these points in mind:
 
 ## Supported Machines
 
-Pass one of these names to `create_xcs`. The library then uses the real device ids and default power for that machine.
+Pass one of these names to `create_xcs`. The library then uses the real device ids and default power for that machine. Every id below was read from a real xTool Studio export.
 
-| | | | |
+| Name | Device code (`.xs`) | `extId` | Default power |
 |---|---|---|---|
-| P2S | P3 | S1 | M2 |
-| M1 Ultra | F1 | F1 Lite | F1 Ultra |
-| F2 | F2 Ultra | F2 Ultra (Single) | F2 Ultra UV |
-| MetalFab | | | |
+| P2S | `ZY013` | `P2S` | 55 |
+| P3 | `ZY015` | `P3` | 80 |
+| S1 | `MD2` | `S1` | 40 |
+| M2 | `JS002` | `JS002` | 10 |
+| M1 Ultra | `ZH009` | `M1Ultra` | 20 |
+| F1 | `MF1` | `F1` | 10 |
+| F1 Lite | `GS005` | `GS005` | 10 |
+| F1 Ultra | `GS002` | `F1Ultra` | 20 |
+| F2 | `GS006` | `GS006` | 5 |
+| F2 Ultra | `GS004-CLASS-4` | `GS004-CLASS-4` | 60 |
+| F2 Ultra (Single) | `GS007-CLASS-4` | `GS007-CLASS-4` | 60 |
+| F2 Ultra UV | `GS009-CLASS-4` | `GS009-CLASS-4` | 5 |
+| X1 | `JS001` | `X1` | 55 (all modules: `[55, 20, 30, 5, 60, 0]`) |
+| MetalFab | `HJ003` | `HJ003` | 1200 |
+
+xTool Studio's "F2 Ultra MOPA" is the `F2 Ultra` entry.
+
+### X1 laser modules
+
+The X1 keeps one device code whatever module is fitted. The module is set on each processing profile as a `laser` value. Pass `laser_module` to choose it:
+
+| `laser_module` | `laser` value |
+|---|---|
+| `Fiber 30W` | `30@red` |
+| `MOPA 60W` | `60@red` |
+| `UV 5W` | `5@uv` |
+
+```python
+data = (
+    create_xcs("X1", laser_module="MOPA 60W")
+    .add_path(
+        "M0 0L10 0L10 10L0 10Z", 0, 0, 10, 10,
+        processing=Processing("FILL_VECTOR_ENGRAVING", {"power": 20, "speed": 2000}),
+    )
+    .to_xs_bytes()
+)
+```
+
+Every profile gets the module's `laser` value unless its `values` already set one. An unknown module raises `XcsBuildError`, and the message lists the valid names.
 
 You can also pass a `MachineProfile` or a plain device id string. A plain string still works, but it gets default values. To export one design for every machine, loop over `XTOOL_MACHINES`.
+
+[Back to Top](#table-of-contents)
+
+## Supported Materials
+
+Call `.set_material(name, thickness=None)` to select the current canvas's material in `.xs` output. Pass one of these names exactly as written. The thickness is in mm and defaults to the value shown.
+
+| Name | Default thickness |
+|---|---|
+| `1/8"(3mm) Birch Plywood` | 3 |
+| `1/8"(3mm) Black Acrylic` | 3 |
+| `1/8"(3mm) Clear Transparent Acrylic` | 3 |
+| `Black PU Leather` | 1 |
+| `Black Silicone` | 2.3 |
+| `Blue Denim` | 5 |
+| `Clear Soda-Lime Glass` | 4 |
+| `Grey Laser Engraving Rubber Sheet` | 2.3 |
+| `Red Cardstock-9oz(300g)` | 1 |
+| `Silver Anodized Aluminum` | 1 |
+| `Square Rock Coaster` | 5 |
+
+```python
+create_xcs("P2S").set_material('1/8"(3mm) Birch Plywood').add_path(...).to_xs_bytes()
+```
+
+`list(XTOOL_MATERIALS)` gives this list in code. For any other material, pass a `MaterialProfile` with xTool's numeric id.
+
+Choosing a material only labels the canvas. It does not apply xTool's recommended power and speed for that material, so set those with `processing` or in xTool Studio.
 
 [Back to Top](#table-of-contents)
 
@@ -188,6 +252,7 @@ You can also pass a `MachineProfile` or a plain device id string. A plain string
 - Multi-line curved text is not supported.
 - `.xcs` output has no processing-profile support.
 - xTool Studio variables are `.xs` only, text only, and based on a single sample file.
+- Materials are `.xs` only, were all read from P2S files, and do not bring xTool's recommended settings with them.
 
 [Back to Top](#table-of-contents)
 
