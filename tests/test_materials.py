@@ -28,7 +28,7 @@ BASSWOOD = MaterialProfile(name="Basswood", id=1, names={"en": "Basswood"}, thic
 
 @pytest.fixture(scope="module")
 def js_materials() -> dict[str, Any]:
-    """npm output (PR #30 build) for the same calls as the tests below."""
+    """npm output (RichardMcQuiston01/unofficial-xcs-writer#30 build) for the calls below."""
     return json.loads((FIXTURES / "js_materials.json").read_text(encoding="utf-8"))
 
 
